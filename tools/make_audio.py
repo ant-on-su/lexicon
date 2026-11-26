@@ -4,7 +4,8 @@
 Reads <folder>/<language>/words/*.yaml and writes <folder>/<language>/audio/<unit id>/<entry id>.mp3 for the
 word and <entry id>_1.mp3, _2.mp3, ... for its examples, or the `audio:` path of the entry or example when set.
 The spoken text is `speak`, or else the term without bracketed parts and "+ acc.", or the example's text.
-Latin and Greek are only read from `speak` (respellings), so entries without one are listed and skipped.
+Latin is only read from `speak` (respellings), so entries without one are listed and skipped.
+Greek is skipped: its audio is made by make_audio_elevenlabs.py, from `ipa`.
 
 A file that exists is kept, unless this script made it and its spoken text or voice has changed since.
 What it made is tracked in <folder>/<language>/audio/spoken.json.
@@ -37,10 +38,9 @@ VOICES = {
     "fr": "fr-FR-Wavenet-F",
     "de": "de-DE-Wavenet-G",
     "la": "it-IT-Wavenet-E",  # Latin, respelled in `speak` for an Italian voice
-    "el": "nl-NL-Wavenet-F",  # Attic Greek, respelled in `speak` for a Dutch voice (Erasmian)
 }
 # Languages read only from `speak`: their own spelling means nothing to the voice.
-RESPELLED = {"la", "el"}
+RESPELLED = {"la"}
 SPEAKING_RATE = 0.9
 
 

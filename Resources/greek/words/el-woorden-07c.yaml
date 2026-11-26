@@ -8,215 +8,254 @@ entries:
   - id: aei
     term: ἀεί
     speak: aeí
+    ipa: aˈeː
     translation:
       - altijd
     examples:
       - text: ὁ δοῦλος ἀεὶ φόβον ἔχει.
         translation: De slaaf is altijd bang.
         speak: ho doelos aeí phobon échei.
+        ipa: ho ˈduːlos aˈeː ˈpʰobon ˈekʰeː.
         source: generated
 
   - id: aitia
     term: αἰτία, ἡ
     speak: aitía
+    ipa: ai̯ˈtiaː
     translation:
       - oorzaak
     examples:
       - text: τίς ἡ αἰτία τοῦ πολέμου;
         translation: Wat is de oorzaak van de oorlog?
         speak: tis hè aitía toe polémoe?
+        ipa: ˈtis hɛː ai̯ˈtiaː ˈtuː poˈlemuː?
         source: generated
 
   - id: anabaino
     term: ἀναβαίνω
     speak: anabáínoo
+    ipa: anaˈbai̯nɔː
     translation:
       - omhoog gaan, beklimmen
     examples:
       - text: ἐπὶ τὴν πέτραν ἀναβαίνομεν.
         translation: We klimmen op het rotsblok.
         speak: epí tèn pétran anabáínomèn.
+        ipa: eˈpi ˈtɛːn ˈpetraːn anaˈbai̯nomen.
         source: generated
 
   - id: apo
     term: ἀπό + gen.
     speak: apó
+    ipa: aˈpo
     translation:
       - vanaf
     examples:
       - text: ἀπὸ τῆς νήσου πλέομεν.
         translation: We varen weg van het eiland.
         speak: apó tès nèsoe pléomèn.
+        ipa: aˈpo ˈtɛːs ˈnɛːsuː ˈpleomen.
         source: generated
 
   - id: apothnesko
     term: ἀποθνήσκω, aor. ἀπέθανον
     speak: apothnèskoo
+    ipa: apoˈtʰnɛːskɔː
     translation:
       - sterven
     examples:
       - text: πολλοὶ ἐν τῷ πολέμῳ ἀποθνήσκουσιν.
         translation: Velen sterven in de oorlog.
         speak: polloí en too polémoo apothnèskoesin.
+        ipa: polˈloi̯ en ˈtɔː poˈlemɔː apoˈtʰnɛːskuːsin.
         source: generated
 
   - id: thanatos
     term: θάνατος, ὁ
     speak: thánatos
+    ipa: ˈtʰanatos
     translation:
       - de dood
     examples:
       - text: ὁ θάνατος δεινός ἐστιν.
         translation: De dood is verschrikkelijk.
         speak: ho thánatos deinós estin.
+        ipa: ho ˈtʰanatos deːˈnos estin.
         source: generated
 
   - id: katecho
     term: κατέχω
     speak: katéchoo
+    ipa: kaˈtekʰɔː
     translation:
       - in zijn macht hebben, vasthouden, beheersen
     examples:
       - text: οἱ Ἀθηναῖοι τὴν νῆσον κατέχουσιν.
         translation: De Atheners hebben het eiland in hun macht.
         speak: hoi Athènáíoi tèn nèson katéchoesin.
+        ipa: hoi̯ atʰɛːˈnai̯oi̯ ˈtɛːn ˈnɛːson kaˈtekʰuːsin.
         source: generated
 
   - id: meta_tauta
     term: μετὰ ταῦτα
     speak: metá táúta
+    ipa: meˈta ˈtau̯ta
     translation:
       - na dit, daarna
     examples:
       - text: μετὰ ταῦτα καθεύδομεν.
         translation: Daarna slapen we.
         speak: metá táúta katheudomèn.
+        ipa: meˈta ˈtau̯ta kaˈtʰeu̯domen.
         source: generated
 
   - id: monon
     term: μόνον
     speak: monon
+    ipa: ˈmonon
     translation:
       - slechts, alleen maar (bijwoord)
     examples:
       - text: μόνον οἶνον ἔχομεν.
         translation: We hebben alleen maar wijn.
         speak: monon oinon échomèn.
+        ipa: ˈmonon ˈoi̯non ˈekʰomen.
         source: generated
 
   - id: ou_monon
     term: οὐ μόνον..., ἀλλὰ καί
     speak: oe monon, allá kai
+    ipa: uː ˈmonon, alˈla ˈkai̯
     translation:
       - niet alleen..., maar ook
     examples:
       - text: οὐ μόνον ὁ δοῦλος, ἀλλὰ καὶ ὁ δεσπότης φεύγει.
         translation: Niet alleen de slaaf, maar ook de meester vlucht.
         speak: oe monon ho doelos, allá kai ho despótès pheugei.
+        ipa: uː ˈmonon ho ˈduːlos, alˈla ˈkai̯ ho desˈpotɛːs ˈpʰeu̯ɡeː.
         source: generated
 
   - id: autos
     term: αὐτός, αὐτή, αὐτό
     speak: autós, autè, autó
+    ipa: au̯ˈtos, au̯ˈtɛː, au̯ˈto
     translation:
       - zelf (bijvoeglijk gebruikt)
     examples:
       - text: ὁ δεσπότης αὐτὸς τὸν ἵππον ἄγει.
         translation: De meester leidt zelf het paard.
         speak: ho despótès autós ton hippon agei.
+        ipa: ho desˈpotɛːs au̯ˈtos ˈton ˈhippon ˈaɡeː.
         source: generated
 
   - id: autos_2
     term: αὐτός, ὁ  # CHECK
     speak: ho autós
+    ipa: ho au̯ˈtos
     translation:
       - dezelfde
     examples:
       - text: ὁ αὐτὸς ξένος πάλιν ἥκει.
         translation: Dezelfde vreemdeling is weer gekomen.
         speak: ho autós ksenos palin hèkei.
+        ipa: ho au̯ˈtos ˈksenos ˈpalin ˈhɛːkeː.
         source: generated
 
   - id: bios
     term: βίος, ὁ
     speak: bios
+    ipa: ˈbios
     translation:
       - leven
     examples:
       - text: ὁ βίος τοῦ δούλου χαλεπός ἐστιν.
         translation: Het leven van de slaaf is zwaar.
         speak: ho bios toe doeloe chalepós estin.
+        ipa: ho ˈbios ˈtuː ˈduːluː kʰaleˈpos estin.
         source: generated
 
   - id: blepo
     term: βλέπω
     speak: blepoo
+    ipa: ˈblepɔː
     translation:
       - kijken
     examples:
       - text: πρὸς τὴν θάλατταν βλέπομεν.
         translation: We kijken naar de zee.
         speak: pros tèn thálattan blépomèn.
+        ipa: ˈpros ˈtɛːn ˈtʰalattan ˈblepomen.
         source: generated
 
   - id: eauton
     term: ἑαυτόν
     speak: heautón
+    ipa: heau̯ˈton
     translation:
       - zichzelf (accusativus)
     examples:
       - text: ὁ δοῦλος ἑαυτὸν κρύπτει.
         translation: De slaaf verbergt zichzelf.
         speak: ho doelos heautón kruptei.
+        ipa: ho ˈduːlos heau̯ˈton ˈkrypteː.
         source: generated
 
   - id: edone
     term: ἡδονή, ἡ
     speak: hèdonè
+    ipa: hɛːdoˈnɛː
     translation:
       - genot, vreugde
     examples:
       - text: ὁ οἶνος ἡδονὴν παρέχει.
         translation: De wijn geeft genot.
         speak: ho oinos hèdonèn paréchei.
+        ipa: ho ˈoi̯nos hɛːdoˈnɛːn paˈrekʰeː.
         source: generated
 
   - id: peri
     term: περί + gen.
     speak: perí
+    ipa: peˈri
     translation:
       - om, over
     examples:
       - text: περὶ τοῦ πολέμου λέγει.
         translation: Hij spreekt over de oorlog.
         speak: perí toe polémoe légei.
+        ipa: peˈri ˈtuː poˈlemuː ˈleɡeː.
         source: generated
 
   - id: pipto
     term: πίπτω, aor. ἔπεσον
     speak: piptoo
+    ipa: ˈpiːptɔː
     translation:
       - vallen
     examples:
       - text: ὁ ἵππος πίπτει.
         translation: Het paard valt.
         speak: ho hippos piptei.
+        ipa: ho ˈhippos ˈpiːpteː.
         source: generated
 
   - id: ripto
     term: ῥίπτω
     speak: riptoo
+    ipa: ˈr̥iːptɔː
     translation:
       - werpen, gooien
     examples:
       - text: τὰ ὅπλα ῥίπτουσιν.
         translation: Ze gooien de wapens weg.
         speak: ta hopla ríptoesin.
+        ipa: ˈta ˈhopla ˈr̥iːptuːsin.
         source: generated
 
   - id: sumphora
     term: συμφορά, ἡ
     speak: sumphorá
+    ipa: sympʰoˈraː
     translation:
       - gebeurtenis
       - ongeluk
@@ -225,11 +264,13 @@ entries:
       - text: ἡ συμφορὰ μεγάλη ἐστίν.
         translation: Het ongeluk is groot.
         speak: hè sumphorá megálè estín.
+        ipa: hɛː sympʰoˈraː meˈɡalɛː esˈtin.
         source: generated
 
   - id: tis
     term: "τίς (τί), τίνος...: (met accent!)"
     speak: tis, ti
+    ipa: ˈtis, ˈti
     translation:
       - wie, wat?
       - welk(e)?
@@ -238,15 +279,18 @@ entries:
       - text: τίς εἶ;
         translation: Wie ben jij?
         speak: tis éí?
+        ipa: ˈtis ˈeː?
         source: generated
 
   - id: phrontizo
     term: φροντίζω + gen.
     speak: phrontídzoo
+    ipa: pʰronˈtizdɔː
     translation:
       - zich bekommeren om
     examples:
       - text: ἡ μήτηρ τῶν τέκνων φροντίζει.
         translation: De moeder zorgt voor de kinderen.
         speak: hè mètèr toon téknoon phrontídzei.
+        ipa: hɛː ˈmɛːtɛːr ˈtɔːn ˈteknɔːn pʰronˈtizdeː.
         source: generated

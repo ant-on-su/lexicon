@@ -1,0 +1,190 @@
+Attic Greek: every vowel, diphthong and consonant, long and short, breathings, clusters, geminates
+
+Original: Χαίρετε, ὦ, ἄνδρες, Ἀθηναῖοι, ἄγγελος, θάλαττα, φύσει, ζῷον, ψυχή, ξένος, οὐδέν, βασιλεύς, γνῶθι, σεαυτόν, ῥήτωρ, ἡμέρα, τιμή, σῦκον, υἱός, κτῆμα.
+
+== Target pronunciation (the reference to compare the voices against) ==
+
+Which target: the reconstructed Attic of about 450-400 BC (what Erasmian pronunciation tries to approximate). Where the common Erasmian teaching convention differs, it is marked "Erasmian:". The respellings below follow Erasmian in some places (ει, η, ου), so the voice is allowed to differ from the IPA there.
+
+Notation: [ː] long vowel (about twice as long as a short one); ˈ marks the syllable carrying the pitch accent. Attic accent is PITCH, not loudness:
+  - acute (ά): the voice goes up to a high pitch on that syllable; on a long vowel the rise happens within the vowel
+  - circumflex (ᾶ): the voice rises and then falls inside one long vowel or diphthong
+  - no accent mark: low/neutral pitch. The voices will not do this; at best you hear ordinary stress.
+
+Sound key (target):
+  Short vowels: α [a], ε [e], ι [i], ο [o], υ [y] (French u / Dutch uu short / German ü short)
+  Long vowels:  ᾱ [aː], η [ɛː] (open, like a long 'ä'), ῑ [iː], ω [ɔː] (open, longer and more open than Dutch oo / German oh), ῡ [yː]
+  Erasmian:     η [ɛː] or [eː], ω [oː] or [ɔː]; both are accepted
+  Diphthongs:   αι [ai̯], οι [oi̯], αυ [au̯], ευ [eu̯] (e then a short u glide, NOT Dutch eu / German öh), υι [yi̯]
+  ει:           Classical [eː] (a long closed e); Erasmian [ei̯]
+  ου:           [uː] (as in Dutch oe / German u long); in early 5th c. [oː]
+  ῳ:            [ɔːi̯]; Erasmian simply [ɔː], iota subscript not spoken
+  Consonants:   π τ κ [p t k] are PLAIN (no puff); φ θ χ [pʰ tʰ kʰ] are the same with a strong puff of air (not f, th, ch)
+                β δ γ [b d ɡ] always stops (γ is never Dutch/German 'ch'-like [ɣ])
+                ζ [zd] (like 'sd' in 'wisdom'); ξ [ks]; ψ [ps]; σ [s] (voiceless, also between vowels)
+                ρ [r] trilled or tapped; ῥ [r̥] (voiceless r at the start of a word); λ clear [l]; μ [m]; ν [n]
+                γ before γ κ ξ χ is [ŋ], so γγ = [ŋɡ]
+                rough breathing ( ῾ ) = [h]; smooth breathing ( ᾿ ) = nothing
+                doubled consonants (ττ) are real geminates: the closure is held about twice as long
+
+Word by word (original -> target IPA, then what exactly you should hear):
+   1. Χαίρετε,  ->  [ˈkʰai̯.re.te]
+      pitch peak on αι; χ = [kʰ]: a k with a strong puff, NOT a throaty ch [x]; αι = a quickly gliding a→i in one syllable; ρ tapped/trilled; three clean short e's, last one not [ə]
+   2. ὦ,  ->  [ˈɔː]  (circumflex)
+      one long open vowel, pitch rising then falling; no h at the start (smooth breathing); no w/u glide at the end (Dutch/German oo often has one)
+   3. ἄνδρες,  ->  [ˈan.dres]
+      pitch peak on the first syllable; no h; short a; n+d+r as three separate sounds; ρ trilled; final es full [es], not [əs]
+   4. Ἀθηναῖοι,  ->  [a.tʰɛː.ˈnai̯.oi̯]  (circumflex on ναῖ)
+      4 syllables: a - thɛː - nai - oi; θ = [tʰ] (t with a puff, not English th); η = long open [ɛː] (Erasmian [eː] is also accepted); then two diphthongs in a row, ai and oi, each one syllable; no h at the start
+   5. ἄγγελος,  ->  [ˈaŋ.ɡe.los]
+      γγ = [ŋ] + [ɡ]: you must hear a nasal 'ng' and then a hard g (as in English 'finger', not 'singer'); short clean e; clear l; final os with a short o
+   6. θάλαττα,  ->  [ˈtʰa.lat.ta]  (ττ = [tː])
+      θ = [tʰ]; all three a's are short; the double ττ is one long t: a clear closed gap about twice as long as a single t, then the final a; the first syllable must not become long
+   7. φύσει,  ->  [ˈpʰy.seː]  (Erasmian: [ˈpʰy.sei̯])
+      φ = [pʰ] (p with a puff, NOT f); υ = short [y] (rounded, like Dutch uu short / German ü); σ = voiceless [s], not z; ει = long closed [eː] (Classical) or ei (Erasmian)
+   8. ζῷον,  ->  [ˈzdɔː.on]  (circumflex on ῷ; 5th c.: [ˈzdɔːi̯.on])
+      ζ = [zd] ('sd' as in 'Mazda': voiced s, then d); then a long open [ɔː] with falling pitch, then a short separate [on]: two syllables, a tiny hiatus between ɔː and o; no iota sound is needed
+   9. ψυχή,  ->  [psyː.ˈkʰɛː]
+      ψ = [p]+[s] both audible at the word start, no vowel inserted; υ is LONG [yː]; χ = [kʰ] with puff; η = [ɛː]; pitch rises on the last syllable
+  10. ξένος,  ->  [ˈkse.nos]
+      ξ = [ks] at the word start (like 'x' in 'xylophone' pronounced ks); short e (not long); clear n; short o + s
+  11. οὐδέν,  ->  [uː.ˈden]
+      ου = long [uː] (as Dutch oe / German u), no h; δ = plain [d]; short e with the pitch peak; final n
+  12. βασιλεύς,  ->  [ba.si.ˈleu̯s]
+      β = real [b]; σ = [s] between vowels (not z); ευ = [eu̯]: e then a short u glide in ONE syllable, not Dutch eu [ø] and not German eu [ɔɪ]; three syllables; final s
+  13. γνῶθι,  ->  [ˈɡnɔː.tʰi]  (circumflex on ῶ)
+      γ = hard [ɡ] followed directly by [n], no vowel between them (this is the most likely failure in Dutch: a throaty [ɣ]); ῶ long open [ɔː] with rise-fall; θ = [tʰ]; final i short
+  14. σεαυτόν,  ->  [se.au̯.ˈton]
+      three syllables: se - au - ton; initial σ = [s] (not z); the e and au are separate (hiatus), not a merged 'sau'; αυ = [au̯]; pitch peak on the last syllable; short o, final n
+  15. ῥήτωρ,  ->  [ˈr̥ɛː.tɔːr]
+      ῥ = a voiceless r (a breathy/'hr' trill) at the start; η = long [ɛː] with the pitch peak; τ = plain [t] (no puff); ω = long open [ɔː]; final ρ is a clearly audible trill/tap, not a vowel [ɐ]
+  16. ἡμέρα,  ->  [hɛː.ˈme.raː]
+      rough breathing: a clear [h]; η = long [ɛː]; short e carrying the pitch peak; ρ trilled; the last a is LONG [aː] (-ρα keeps long α)
+  17. τιμή,  ->  [tiː.ˈmɛː]
+      τ = plain [t]; ι = LONG [iː]; η = long [ɛː] with the pitch peak; both syllables are long
+  18. σῦκον,  ->  [ˈsyː.kon]  (circumflex on ῦ)
+      σ = [s]; υ = LONG [yː] with rise-fall; κ = plain [k] (no puff); short o; final n
+  19. υἱός,  ->  [hyi̯.ˈos]
+      rough breathing: a clear [h]; υι = a quick [y] gliding into [i] in ONE syllable (no [œy] like Dutch ui, no [j]); then a short o with the pitch peak; 2 syllables (a 3-syllable 'hu-i-os' is an acceptable approximation)
+  20. κτῆμα.  ->  [ˈktɛː.ma]  (circumflex on ῆ)
+      κτ = plain [k] + [t] with no vowel between them (no 'kə-'); η = long [ɛː] with rise-fall; μ clear; final a short
+
+
+== Dutch voice (Erasmian pronunciation), voices nl-* ==
+
+Spoken text: kairète, oo, andrès, ateenaioi, angèlos, tallatta, pussei, zdooön, psukee, ksènos, oedèn, bassilèoes, gnooti, sèauton, rheetoor, heemèraa, tiemee, suukon, huïos, kteema.
+
+Respelling conventions:
+  - vowels: η ee, ω oo, υ u, ου oe, ει ei (Erasmian; Classical is [eː]), οι oi, αι ai, αυ au, ευ eoe, υι uï; long ᾱ aa, ῑ ie, ῡ uu; an iota subscript is not spoken
+  - consonants: θ t, φ p, χ k (Dutch cannot aspirate), ζ zd, ξ ks, ψ ps, γγ ng, ῥ rh; rough breathing is h
+  - σ between vowels is ss (a single s would be read as z); a short vowel in a stressed open syllable is closed with a doubled consonant (tallatta, bassilèoes), because Dutch would lengthen it
+  - è for a short or unstressed ε, so that it is not reduced to a schwa; a trema (ö, ï) separates two vowels
+
+Pitfalls in general:
+  - Dutch g is a fricative [ɣ], not the stop [g] of γ; probably not fixable in the spelling.
+  - No aspirates and no geminates: φ θ χ sound like plain p t k, and ττ like a single t.
+  - Stress follows Dutch rules; the Attic pitch accent cannot be written.
+  - Dutch ui [œy], eu [ø] and ij/ei [ɛi] are not the Greek sounds, hence the respellings uï and eoe.
+  - Unusual clusters (ψ-, ξ-, κτ-, γν-) may get an inserted schwa.
+
+Word by word (original -> respelling, then what to listen for):
+   1. Χαίρετε,  ->  kairète,
+      χ→k, unaspirated; αι is a glide; è keeps the unstressed final ε from becoming a schwa
+   2. ὦ,  ->  oo,
+      long ω: oo is [oː], Attic [ɔː] is more open; it must be clearly longer than a short o
+   3. ἄνδρες,  ->  andrès,
+      νδρ cluster; r should be trilled; the final ες must stay a full vowel, not [əs]
+   4. Ἀθηναῖοι,  ->  ateenaioi,
+      θ→t; long η as ee; two glides in a row, ai + oi, not 'aj-oj'
+   5. ἄγγελος,  ->  angèlos,
+      γγ is [ŋg]; Dutch ng gives only [ŋ], so the g is lost; è keeps the middle ε full
+   6. θάλαττα,  ->  tallatta,
+      ττ is a long [tː], Dutch has no geminates; the ll only closes the first syllable so that the short α is not lengthened
+   7. φύσει,  ->  pussei,
+      φ→p, not f; υ is [y], Dutch u; ss for the σ between vowels, a single s would be z; ει as ei (Erasmian; Classical is [eː])
+   8. ζῷον,  ->  zdooön,
+      ζ is [zd], not [z] or [dz]; ῳ is a long ō followed by a separate short o: the trema makes two syllables
+   9. ψυχή,  ->  psukee,
+      ψ→ps at the start of a word; υ is long here, [yː]; χ→k; η→ee
+  10. ξένος,  ->  ksènos,
+      ξ→ks at the start of a word; è keeps the short ε short (Dutch e in an open stressed syllable would be long)
+  11. οὐδέν,  ->  oedèn,
+      ου→oe [u]; δ is a plain d; è keeps the final ε full
+  12. βασιλεύς,  ->  bassilèoes,
+      β is a real [b]; ss between vowels; ευ→èoe, because Dutch eu is [ø]; the closed first syllable keeps α short
+  13. γνῶθι,  ->  gnooti,
+      γ is a stop [g]: Dutch g is a throaty fricative, the most likely failure; γν at the start of a word; long ω; θι→ti with a short i
+  14. σεαυτόν,  ->  sèauton,
+      initial σ is [s]; è keeps ε full; αυ is a glide; the final ον has a short o
+  15. ῥήτωρ,  ->  rheetoor,
+      ῥ is a voiceless rho, here just rh; η→ee; ω→oo; the final r should be trilled and audible
+  16. ἡμέρα,  ->  heemèraa,
+      rough breathing: the initial h must be heard; η→ee; è for ε; the final α is long (ᾱ after ρ): aa
+  17. τιμή,  ->  tiemee,
+      ι is long (ῑ): ie; η→ee
+  18. σῦκον,  ->  suukon,
+      υ is long: uu [yː]; the final on is short
+  19. υἱός,  ->  huïos,
+      rough breathing; υι is [yi]: the trema stops Dutch ui [œy] from forming
+  20. κτῆμα.  ->  kteema.
+      κτ cluster at the start of a word, watch for an inserted schwa ('kətee'); η→ee
+
+== German voice, voices de-* ==
+
+Spoken text: kairätä, oh, andräss, atähnaioi, anggäloss, tallatta, püssee, sdoh-onn, psükäh, ksennoss, udenn, bassilä-uss, gnohti, ßäautonn, rhähtohr, hähmärah, tiemäh, ßühkonn, hüioss, ktähma.
+
+Respelling conventions:
+  - vowels: η äh, ω oh, υ ü, ου u, ει ee (Classical [eː]; German ei is [aɪ]), οι oi, αι ai, αυ au, ευ ä-u with a hyphen (German eu is [ɔɪ]), υι üi; long ᾱ ah, ῑ ie, ῡ üh; an iota subscript is not spoken
+  - consonants: θ t, φ p, χ k (German p, t, k are aspirated, which suits φ θ χ), ζ sd, ξ ks, ψ ps, γγ ngg, ῥ rh; rough breathing is h
+  - σ at the start of a word is ß (s before a vowel would be [z]), σ between vowels is ss
+  - short vowels get a doubled consonant (onn, oss, tallatta); long vowels take h or doubling (äh, oh, ah, üh, ie)
+  - ä for a short or unstressed ε, so that it is not reduced to a schwa; a hyphen separates two vowels, because an h before a vowel is pronounced (as in Ahorn)
+
+Pitfalls in general:
+  - r is uvular, and after a vowel it becomes [ɐ]; it is not the trill of ρ.
+  - π τ κ are aspirated too, though Greek has them plain.
+  - No real geminates (ττ, γγ): a doubled letter only shortens the vowel before it.
+  - Stress follows German rules; the Attic pitch accent cannot be written.
+  - A hyphen may add a tiny pause; an ß at the start of a word is unusual, check that it is read as [s]; unusual clusters (ψ-, κτ-, γν-) may get an inserted schwa.
+
+Word by word (original -> respelling, then what to listen for):
+   1. Χαίρετε,  ->  kairätä,
+      χ→k gets a natural puff; ai is [aɪ]; ä keeps the unstressed ε from becoming a schwa
+   2. ὦ,  ->  oh,
+      long ω: oh is [oː]; it must be clearly longer than a short o
+   3. ἄνδρες,  ->  andräss,
+      r will be uvular or vowel-like instead of trilled; ä keeps ε full
+   4. Ἀθηναῖοι,  ->  atähnaioi,
+      θ→t with a puff; long open η as äh [ɛː]; two glides in a row, ai + oi
+   5. ἄγγελος,  ->  anggäloss,
+      γγ is [ŋg]; ngg should give both sounds, if only [ŋ] is heard it is German ng again
+   6. θάλαττα,  ->  tallatta,
+      ττ is a long [tː], German has no real geminates; the ll keeps the first α short
+   7. φύσει,  ->  püssee,
+      φ→p with a puff, not f; ü is [y]; ss for the σ between vowels; ει is written ee ([eː], the Classical value) because German ei is [aɪ]
+   8. ζῷον,  ->  sdoh-onn,
+      ζ is [zd], written sd; a long ō and then a separate short o: the hyphen marks the hiatus (an h would be pronounced); expect a tiny pause
+   9. ψυχή,  ->  psükäh,
+      ps at the start of a word; ü is long here, [yː]; χ→k; long open η as äh
+  10. ξένος,  ->  ksennoss,
+      ks at the start of a word; nn keeps the short ε short; short o in the final oss
+  11. οὐδέν,  ->  udenn,
+      ου→u [uː]; δ is a plain d; nn keeps ε a full short vowel
+  12. βασιλεύς,  ->  bassilä-uss,
+      β is a real [b]; ss between vowels; ευ→ä-u with a hyphen, because German eu/äu is [ɔɪ]; expect a tiny pause
+  13. γνῶθι,  ->  gnohti,
+      γ is [g] in German, this is where German should beat Dutch; long ω as oh; θ→t with a puff
+  14. σεαυτόν,  ->  ßäautonn,
+      ß so that the initial s is [s], not [z]; ä keeps ε full; αυ is a glide; nn keeps the o short
+  15. ῥήτωρ,  ->  rhähtohr,
+      rh; long open η as äh; long ω as oh; the final r tends to become a vowel [ɐ]: expect 'tohɐ'
+  16. ἡμέρα,  ->  hähmärah,
+      the initial h must be heard; äh; ä for ε; the final α is long (ᾱ after ρ): ah
+  17. τιμή,  ->  tiemäh,
+      ι is long (ῑ): ie [iː]; äh
+  18. σῦκον,  ->  ßühkonn,
+      ß for the initial σ; üh is a long [yː]; nn keeps the o short
+  19. υἱός,  ->  hüioss,
+      rough breathing; υι is [yi]; check that 'io' is not read as [jo]
+  20. κτῆμα.  ->  ktähma.
+      κτ cluster at the start of a word, watch for an inserted schwa; long open η as äh

@@ -8,131 +8,155 @@ entries:
   - id: ago
     term: ἄγω, aor. ἤγαγον
     speak: agoo
+    ipa: ˈaɡɔː
     translation:
       - brengen, leiden
     examples:
       - text: ὁ δοῦλος τὸν ἵππον εἰς τὴν οἰκίαν ἄγει.
         translation: De slaaf brengt het paard naar het huis.
         speak: ho doelos ton hippon eis tèn oikían agei.
+        ipa: ho ˈduːlos ˈton ˈhippon eːs ˈtɛːn oi̯ˈkiaːn ˈaɡeː.
         source: generated
 
   - id: ischuros
     term: ἰσχυρός
     speak: ischurós
+    ipa: iskʰyːˈros
     translation:
       - sterk, krachtig
     examples:
       - text: ὁ ἵππος ἰσχυρός ἐστιν.
         translation: Het paard is sterk.
         speak: ho hippos ischurós estin.
+        ipa: ho ˈhippos iskʰyːˈros estin.
         source: generated
 
   - id: keleuo
     term: κελεύω + acc. + inf.
     speak: keleuoo
+    ipa: keˈleu̯ɔː
     translation:
       - bevelen, verzoeken, vragen om
     examples:
       - text: ὁ δεσπότης τὸν δοῦλον κελεύει μένειν.
         translation: De meester beveelt de slaaf te blijven.
         speak: ho despótès ton doelon keleuei ménein.
+        ipa: ho desˈpotɛːs ˈton ˈduːlon keˈleu̯eː ˈmeneːn.
         source: generated
 
   - id: krateo
     term: κρατέω + gen.
     speak: kratéoo
+    ipa: kraˈteɔː
     translation:
       - macht hebben over, zich meester maken van, overwinnen
     examples:
       - text: οἱ θεοὶ τῆς θαλάττης κρατοῦσιν.
         translation: De goden hebben macht over de zee.
         speak: hoi theói tès thaláttès kratóésin.
+        ipa: hoi̯ tʰeˈoi̯ ˈtɛːs tʰaˈlattɛːs kraˈtuːsin.
         source: generated
 
   - id: logos
     term: λόγος, ὁ
     speak: logos
+    ipa: ˈloɡos
     translation:
       - woord
     examples:
       - text: τοὺς λόγους τοῦ φίλου θαυμάζω.
         translation: Ik bewonder de woorden van de vriend.
         speak: toes logoes toe philoe thaumádzoo.
+        ipa: ˈtuːs ˈloɡuːs ˈtuː ˈpʰiluː tʰau̯ˈmazdɔː.
         source: generated
 
   - id: nekros
     term: νεκρός, ὁ
     speak: nekrós
+    ipa: neˈkros
     translation:
       - lijk, dode
     examples:
       - text: οἱ ἑταῖροι τὸν νεκρὸν φέρουσιν.
         translation: De makkers dragen de dode.
         speak: hoi hetáíroi ton nekrón phéroesin.
+        ipa: hoi̯ heˈtai̯roi̯ ˈton neˈkron ˈpʰeruːsin.
         source: generated
 
   - id: autou
     term: αὐτοῦ
     speak: autóé
+    ipa: au̯ˈtuː
     translation:
       - (van) hem (genitivus pers. vnw.)
     examples:
       - text: ὁ ἵππος αὐτοῦ καλός ἐστιν.
         translation: Zijn paard is mooi.
         speak: ho hippos autóé kalós estin.
+        ipa: ho ˈhippos au̯ˈtuː kaˈlos estin.
         source: generated
 
   - id: ek
     term: ἐκ + gen.
     speak: ek
+    ipa: ek
     translation:
       - uit
     examples:
       - text: ἐκ τῆς οἰκίας φεύγει.
         translation: Hij vlucht het huis uit.
         speak: ek tès oikías pheugei.
+        ipa: ek ˈtɛːs oi̯ˈkiaːs ˈpʰeu̯ɡeː.
         source: generated
 
   - id: exesti
     term: ἔξεστι(ν) + dat. + inf.
     speak: éksesti
+    ipa: ˈeksesti
     translation:
       - het is (voor iemand) mogelijk/ geoorloofd om
     examples:
       - text: ἔξεστί σοι μένειν.
         translation: Je mag blijven.
         speak: éksesti soi ménein.
+        ipa: ˈeksesˌti soi̯ ˈmeneːn.
         source: generated
 
   - id: epi
     term: ἐπί + dat.
     speak: epí
+    ipa: eˈpi
     translation:
       - bij, op, aan
     examples:
       - text: ὁ νεκρὸς ἐπὶ τῇ πέτρᾳ κεῖται.
         translation: De dode ligt op het rotsblok.
         speak: ho nekrós epí tè pétra kéítai.
+        ipa: ho neˈkros eˈpi ˈtɛː ˈpetraː ˈkeːtai̯.
         source: generated
 
   - id: pulai
     term: πύλαι, αἱ
     speak: pulai
+    ipa: ˈpylai̯
     translation:
       - poort, ingang
     examples:
       - text: αἱ πύλαι μεγάλαι εἰσίν.
         translation: De poort is groot.
         speak: hai pulai megálai eisín.
+        ipa: hai̯ ˈpylai̯ meˈɡalai̯ eːˈsin.
         source: generated
 
   - id: tote
     term: τότε
     speak: totè
+    ipa: ˈtote
     translation:
       - dan, toen
     examples:
       - text: τότε οἱ ξένοι ἥκουσιν.
         translation: Dan komen de vreemdelingen.
         speak: totè hoi ksenoi hèkoesin.
+        ipa: ˈtote hoi̯ ˈksenoi̯ ˈhɛːkuːsin.
         source: generated

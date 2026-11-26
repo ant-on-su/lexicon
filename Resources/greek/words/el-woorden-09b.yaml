@@ -8,61 +8,72 @@ entries:
   - id: amphi
     term: ἀμφί + acc.
     speak: amphí
+    ipa: amˈpʰi
     translation:
       - rondom
     examples:
       - text: οἱ στρατιῶται ἀμφὶ τὸ πῦρ καθίζουσιν.
         translation: De soldaten gaan rond het vuur zitten.
         speak: hoi stratióótai amphí to pur kathídzoesin.
+        ipa: hoi̯ stratiˈɔːtai̯ amˈpʰi ˈto ˈpyːr kaˈtʰizduːsin.
         source: generated
 
   - id: axios
     term: ἄξιος + gen.
     speak: aksios
+    ipa: ˈaksios
     translation:
       - waard, waardig
     examples:
       - text: ὁ στρατηγὸς ἄξιος δόξης ἐστίν.
         translation: De legeraanvoerder is roem waardig.
         speak: ho stratègós aksios doksès estín.
+        ipa: ho stratɛːˈɡos ˈaksios ˈdoksɛːs esˈtin.
         source: generated
 
   - id: apobaino
     term: ἀποβαίνω
     speak: apobáínoo
+    ipa: apoˈbai̯nɔː
     translation:
       - weggaan
     examples:
       - text: ὁ ξένος ἀποβαίνει.
         translation: De vreemdeling gaat weg.
         speak: ho ksenos apobáínei.
+        ipa: ho ˈksenos apoˈbai̯neː.
         source: generated
 
   - id: komizo
     term: κομίζω
     speak: komídzoo
+    ipa: koˈmizdɔː
     translation:
       - brengen, halen
     examples:
       - text: ὁ δοῦλος σῖτον κομίζει.
         translation: De slaaf haalt eten.
         speak: ho doelos siton komídzei.
+        ipa: ho ˈduːlos ˈsiːton koˈmizdeː.
         source: generated
 
   - id: melei_moi
     term: μέλει μοι
     speak: melei moi
+    ipa: ˈmeleː moi̯
     translation:
       - (het) interesseert me
     examples:
       - text: οὐ μέλει μοι ὁ πόλεμος.
         translation: De oorlog interesseert me niet.
         speak: oe melei moi ho pólemos.
+        ipa: uː ˈmeleː moi̯ ho ˈpolemos.
         source: generated
 
   - id: meter
     term: μήτηρ, ἡ
     speak: mètèr
+    ipa: ˈmɛːtɛːr
     forms: { genitive: μητρός }
     translation:
       - moeder
@@ -70,44 +81,52 @@ entries:
       - text: ἡ μήτηρ τὸν παῖδα φιλεῖ.
         translation: De moeder houdt van het kind.
         speak: hè mètèr ton paida philéí.
+        ipa: hɛː ˈmɛːtɛːr ˈton ˈpai̯da pʰiˈleː.
         source: generated
 
   - id: oikade
     term: οἴκαδε
     speak: oikadè
+    ipa: ˈoi̯kade
     translation:
       - naar huis
     examples:
       - text: οἴκαδε βαίνομεν.
         translation: We gaan naar huis.
         speak: oikadè báínomèn.
+        ipa: ˈoi̯kade ˈbai̯nomen.
         source: generated
 
   - id: deipnon
     term: δεῖπνον, τό
     speak: deipnon
+    ipa: ˈdeːpnon
     translation:
       - maaltijd
     examples:
       - text: ἡ μήτηρ τὸ δεῖπνον παρέχει.
         translation: Moeder zet de maaltijd op tafel.
         speak: hè mètèr to deipnon paréchei.
+        ipa: hɛː ˈmɛːtɛːr ˈto ˈdeːpnon paˈrekʰeː.
         source: generated
 
   - id: deuro
     term: δεῦρο
     speak: deuro
+    ipa: ˈdeu̯ro
     translation:
       - hier(heen)
     examples:
       - text: δεῦρο βαῖνε!
         translation: Kom hierheen!
         speak: deuro báínè!
+        ipa: ˈdeu̯ro ˈbai̯ne!
         source: generated
 
   - id: doxa
     term: δόξα, ἡ
     speak: doksa
+    ipa: ˈdoksa
     translation:
       - mening
       - roem
@@ -116,11 +135,13 @@ entries:
       - text: ἡ δόξα τοῦ στρατηγοῦ μεγάλη ἐστίν.
         translation: De roem van de legeraanvoerder is groot.
         speak: hè doksa toe stratègóé megálè estín.
+        ipa: hɛː ˈdoksa ˈtuː stratɛːˈɡuː meˈɡalɛː esˈtin.
         source: generated
 
   - id: pas
     term: πᾶς, πᾶσα, πᾶν
     speak: pas, pasa, pan
+    ipa: ˈpaːs, ˈpaːsa, ˈpaːn
     forms: { genitive: "παντός, πάσης, παντός" }
     translation:
       - geheel (mnl., vrl., onz.)
@@ -131,33 +152,39 @@ entries:
       - text: πᾶσα ἡ στρατιὰ φεύγει.
         translation: Het hele leger vlucht.
         speak: pasa hè stratiá pheugei.
+        ipa: ˈpaːsa hɛː stratiˈaː ˈpʰeu̯ɡeː.
         source: generated
 
   - id: peitho
     term: πείθω
     speak: peithoo
+    ipa: ˈpeːtʰɔː
     translation:
       - overtuigen, overreden
     examples:
       - text: τὸν πατέρα πείθω.
         translation: Ik overtuig mijn vader.
         speak: ton patéra peithoo.
+        ipa: ˈton paˈtera ˈpeːtʰɔː.
         source: generated
 
   - id: polemeo
     term: πολεμέω
     speak: poleméoo
+    ipa: poleˈmeɔː
     translation:
       - oorlog voeren
     examples:
       - text: οἱ Ἀχαιοὶ τοῖς Τρωσὶ πολεμοῦσιν.
         translation: De Grieken voeren oorlog tegen de Trojanen.
         speak: hoi Achaioí tois Troosí polemóésin.
+        ipa: hoi̯ akʰai̯ˈoi̯ ˈtoi̯s trɔːˈsi poleˈmuːsin.
         source: generated
 
   - id: pur
     term: πῦρ, τό
     speak: pur
+    ipa: ˈpyːr
     forms: { genitive: πυρός }
     translation:
       - vuur
@@ -165,33 +192,39 @@ entries:
       - text: τὸ πῦρ μέγα ἐστίν.
         translation: Het vuur is groot.
         speak: to pur méga estín.
+        ipa: ˈto ˈpyːr ˈmeɡa esˈtin.
         source: generated
 
   - id: sitos
     term: σῖτος, ὁ
     speak: sitos
+    ipa: ˈsiːtos
     translation:
       - eten, voedsel
     examples:
       - text: σῖτον οὐκ ἔχομεν.
         translation: We hebben geen eten.
         speak: siton oek échomèn.
+        ipa: ˈsiːton uːk ˈekʰomen.
         source: generated
 
   - id: soi
     term: σοί, σοι
     speak: soi
+    ipa: ˈsoi̯
     translation:
       - (aan/voor) jou/je, u (dativus pers. vnw.)
     examples:
       - text: δῶρόν σοι φέρω.
         translation: Ik breng je een geschenk.
         speak: dooron soi phéroo.
+        ipa: ˈdɔːˌron soi̯ ˈpʰerɔː.
         source: generated
 
   - id: sophron
     term: σώφρων
     speak: sóóphroon
+    ipa: ˈsɔːpʰrɔːn
     forms: { genitive: σώφρονος }
     translation:
       - verstandig
@@ -199,15 +232,18 @@ entries:
       - text: ἡ γυνὴ σώφρων ἐστίν.
         translation: De vrouw is verstandig.
         speak: hè gunè sóóphroon estín.
+        ipa: hɛː ɡyˈnɛː ˈsɔːpʰrɔːn esˈtin.
         source: generated
 
   - id: chaire
     term: χαῖρε, χαίρετε
     speak: cháírè, cháíretè
+    ipa: ˈkʰai̯re, ˈkʰai̯rete
     translation:
       - gegroet
     examples:
       - text: χαῖρε, ὦ φίλε.
         translation: Gegroet, vriend.
         speak: cháírè, oo philè.
+        ipa: ˈkʰai̯re, ˈɔː ˈpʰile.
         source: generated

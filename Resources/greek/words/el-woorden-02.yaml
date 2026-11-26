@@ -8,44 +8,53 @@ meta:
 # υ as u, ου as oe, ει as ei, χ as ch, θ as th, φ as ph, ξ as ks, ζ as dz, rough breathing as h.
 # A short ε before one consonant doubles it (dekka), a final ε is è, and an acute marks the stress
 # where a Dutch voice wouldn't put it (óó, óé for the double letters).
+# ipa: reconstructed Attic (5th-4th c. BC) for make_audio_elevenlabs.py, without slashes: φ θ χ as pʰ tʰ kʰ,
+# ζ zd, η ɛː, ω ɔː, ει eː, ου uː, υ y, ː for long vowels, ˈ before every accented syllable, iota subscript silent.
 
 entries:
   - id: okto
     term: ὀκτώ
     speak: októó
+    ipa: okˈtɔː
     translation:
       - acht
     examples:
       - text: ὀκτὼ ἵπποι ἐν τῷ ἀγρῷ εἰσιν.
         translation: Er zijn acht paarden op het veld.
         speak: októó hippoi en too agróó eisin.
+        ipa: okˈtɔː ˈhippoi̯ en ˈtɔː aˈɡrɔː eːsin.
         source: generated
 
   - id: deka
     term: δέκα
     speak: dekka
+    ipa: ˈdeka
     translation:
       - tien
     examples:
       - text: ὁ διδάσκαλος δέκα μαθητὰς ἔχει.
         translation: De leraar heeft tien leerlingen.
         speak: ho didáskalos dekka mathètás échei.
+        ipa: ho diˈdaskalos ˈdeka matʰɛːˈtaːs ˈekʰeː.
         source: generated
 
   - id: duo
     term: δύο
     speak: duo
+    ipa: ˈdyo
     translation:
       - twee
     examples:
       - text: δύο ἀδελφοὺς ἔχω.
         translation: Ik heb twee broers.
         speak: duo adelphóés échoo.
+        ipa: ˈdyo adelˈpʰuːs ˈekʰɔː.
         source: generated
 
   - id: eis
     term: εἷς
     speak: heis
+    ipa: ˈheːs
     forms: { genitive: ἑνός }
     translation:
       - één
@@ -53,70 +62,83 @@ entries:
       - text: εἷς ἀνὴρ ἐν τῇ οἰκίᾳ μένει.
         translation: Eén man blijft in het huis.
         speak: heis anèr en tè oikía ménei.
+        ipa: ˈheːs aˈnɛːr en ˈtɛː oi̯ˈkiaː ˈmeneː.
         source: generated
 
   - id: ennea
     term: ἐννέα
     speak: ennéa
+    ipa: enˈnea
     translation:
       - negen
     examples:
       - text: ἐννέα ἡμέρας ἐν τῇ νήσῳ μένομεν.
         translation: We blijven negen dagen op het eiland.
         speak: ennéa hèméras en tè nèsoo ménomèn.
+        ipa: enˈnea hɛːˈmeraːs en ˈtɛː ˈnɛːsɔː ˈmenomen.
         source: generated
 
   - id: ex
     term: ἕξ
     speak: heks
+    ipa: ˈheks
     translation:
       - zes
     examples:
       - text: ἓξ βιβλία ἐπὶ τῆς τραπέζης ἐστίν.
         translation: Er liggen zes boeken op de tafel.
         speak: heks biblía epí tès trapédzès estín.
+        ipa: ˈheks biˈblia eˈpi ˈtɛːs traˈpezdɛːs esˈtin.
         source: generated
 
   - id: epta
     term: ἑπτά
     speak: heptá
+    ipa: hepˈta
     translation:
       - zeven
     examples:
       - text: ἑπτὰ ναῦς ὁρῶμεν.
         translation: We zien zeven schepen.
         speak: heptá naus horóómèn.
+        ipa: hepˈta ˈnau̯s hoˈrɔːmen.
         source: generated
 
   - id: pente
     term: πέντε
     speak: péntè
+    ipa: ˈpente
     translation:
       - vijf
     examples:
       - text: πέντε δακτύλους ἔχει ἡ χείρ.
         translation: De hand heeft vijf vingers.
         speak: péntè daktúloes échei hè cheir.
+        ipa: ˈpente dakˈtyluːs ˈekʰeː hɛː ˈkʰeːr.
         source: generated
 
   - id: tettares
     term: τέτταρες
     speak: téttarès
+    ipa: ˈtettares
     translation:
       - vier
     examples:
       - text: τέτταρες ἵπποι τὸ ἅρμα ἕλκουσιν.
         translation: Vier paarden trekken de wagen.
         speak: téttarès hippoi to harma hélkoesin.
+        ipa: ˈtettares ˈhippoi̯ ˈto ˈharma ˈhelkuːsin.
         source: generated
 
   - id: treis
     term: τρεῖς
     speak: treis
+    ipa: ˈtreːs
     translation:
       - drie
     examples:
       - text: τρεῖς ἀδελφαὶ ἐν τῇ οἰκίᾳ οἰκοῦσιν.
         translation: Drie zussen wonen in het huis.
         speak: treis adelpháí en tè oikía oikóésin.
+        ipa: ˈtreːs adelˈpʰai̯ en ˈtɛː oi̯ˈkiaː oi̯ˈkuːsin.
         source: generated

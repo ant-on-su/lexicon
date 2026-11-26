@@ -8,131 +8,155 @@ entries:
   - id: aneu
     term: ἄνευ + gen.
     speak: aneu
+    ipa: ˈaneu̯
     translation:
       - zonder
     examples:
       - text: ἄνευ οἴνου οὐ χαίρει.
         translation: Zonder wijn is hij niet blij.
         speak: aneu oinoe oe cháírei.
+        ipa: ˈaneu̯ ˈoi̯nuː uː ˈkʰai̯reː.
         source: generated
 
   - id: emeteros
     term: ἡμέτερος
     speak: hèméteros
+    ipa: hɛːˈmeteros
     translation:
       - ons, onze (bezittelijk voornaamwoord)
     examples:
       - text: ἡ ἡμετέρα οἰκία καλή ἐστιν.
         translation: Ons huis is mooi.
         speak: hè hèmetéra oikía kalè estin.
+        ipa: hɛː hɛːmeˈteraː oi̯ˈkiaː kaˈlɛː estin.
         source: generated
 
   - id: authis
     term: αὖθις
     speak: authis
+    ipa: ˈau̯tʰis
     translation:
       - opnieuw, weer (bijwoord)
     examples:
       - text: ὁ ξένος αὖθις ἥκει.
         translation: De vreemdeling is opnieuw gekomen.
         speak: ho ksenos authis hèkei.
+        ipa: ho ˈksenos ˈau̯tʰis ˈhɛːkeː.
         source: generated
 
   - id: egeiro
     term: ἐγείρω
     speak: egéíroo
+    ipa: eˈɡeːrɔː
     translation:
       - (op)wekken, wakker maken
     examples:
       - text: ὁ δοῦλος τὸν δεσπότην ἐγείρει.
         translation: De slaaf maakt de meester wakker.
         speak: ho doelos ton despótèn egéírei.
+        ipa: ho ˈduːlos ˈton desˈpotɛːn eˈɡeːreː.
         source: generated
 
   - id: elios
     term: ἥλιος, ὁ
     speak: hèlios
+    ipa: ˈhɛːlios
     translation:
       - zon
     examples:
       - text: ὁ ἥλιος μέγας ἐστίν.
         translation: De zon is groot.
         speak: ho hèlios mégas estín.
+        ipa: ho ˈhɛːlios ˈmeɡas esˈtin.
         source: generated
 
   - id: emeis
     term: ἡμεῖς, ἡμῶν, ἡμῖν, ἡμᾶς
     speak: hèméís, hèmóón, hèmín, hèmás
+    ipa: hɛːˈmeːs, hɛːˈmɔːn, hɛːˈmiːn, hɛːˈmaːs
     translation:
       - wij (nom., gen., dat., acc. pers. vnw.)
     examples:
       - text: ἡμεῖς οὐ φεύγομεν.
         translation: Wij vluchten niet.
         speak: hèméís oe phéugomèn.
+        ipa: hɛːˈmeːs uː ˈpʰeu̯ɡomen.
         source: generated
 
   - id: plen
     term: πλήν + gen.
     speak: plèn
+    ipa: ˈplɛːn
     translation:
       - behalve
     examples:
       - text: πάντες φεύγουσι πλὴν τοῦ δεσπότου.
         translation: Iedereen vlucht behalve de meester.
         speak: pantes phéugoesi plèn toe despótoe.
+        ipa: ˈpantes ˈpʰeu̯ɡuːsi ˈplɛːn ˈtuː desˈpotuː.
         source: generated
 
   - id: umeis
     term: ὑμεῖς, ὑμῶν, ὑμῖν, ὑμᾶς
     speak: huméís, humóón, humín, humás
+    ipa: hyːˈmeːs, hyːˈmɔːn, hyːˈmiːn, hyːˈmaːs
     translation:
       - jullie, u (nom., gen., dat., acc. pers. vnw.)
     examples:
       - text: ὑμεῖς ἐνθάδε μένετε.
         translation: Jullie blijven hier.
         speak: huméís enthádè ménetè.
+        ipa: hyːˈmeːs enˈtʰade ˈmenete.
         source: generated
 
   - id: umeteros
     term: ὑμέτερος
     speak: huméteros
+    ipa: hyːˈmeteros
     translation:
       - (van) jullie/u (bezittelijk voornaamwoord)
     examples:
       - text: ὁ ὑμέτερος ἵππος ἰσχυρός ἐστιν.
         translation: Jullie paard is sterk.
         speak: ho huméteros hippos ischurós estin.
+        ipa: ho hyːˈmeteros ˈhippos iskʰyːˈros estin.
         source: generated
 
   - id: upnos
     term: ὕπνος, ὁ
     speak: hupnos
+    ipa: ˈhypnos
     translation:
       - slaap
     examples:
       - text: ὁ ὕπνος καλός ἐστιν.
         translation: Slaap is goed.
         speak: ho hupnos kalós estin.
+        ipa: ho ˈhypnos kaˈlos estin.
         source: generated
 
   - id: phone
     term: φωνή, ἡ
     speak: phoonè
+    ipa: pʰɔːˈnɛː
     translation:
       - stem
     examples:
       - text: τὴν φωνὴν τοῦ φίλου ἀκούω.
         translation: Ik hoor de stem van de vriend.
         speak: tèn phoonèn toe philoe akóéoo.
+        ipa: ˈtɛːn pʰɔːˈnɛːn ˈtuː ˈpʰiluː aˈkuːɔː.
         source: generated
 
   - id: osper
     term: ὥσπερ
     speak: hoosper
+    ipa: ˈhɔːsper
     translation:
       - (zo)als
     examples:
       - text: μάχεται ὥσπερ θηρίον.
         translation: Hij vecht als een wild dier.
         speak: máchetai hoosper thèríon.
+        ipa: ˈmakʰetai̯ ˈhɔːsper tʰɛːˈrion.
         source: generated

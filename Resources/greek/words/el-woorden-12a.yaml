@@ -8,6 +8,7 @@ entries:
   - id: ameinon
     term: ἀμείνων
     speak: améínoon
+    ipa: aˈmeːnɔːn
     forms: { genitive: ἀμείνονος }
     translation:
       - beter
@@ -15,11 +16,13 @@ entries:
       - text: ὁ σὸς ἵππος ἀμείνων ἐστὶ τοῦ ἐμοῦ.
         translation: Jouw paard is beter dan het mijne.
         speak: ho sos hippos améínoon esti toe emóé.
+        ipa: ho ˈsos ˈhippos aˈmeːnɔːn esˈti ˈtuː eˈmuː.
         source: generated
 
   - id: kakion
     term: κακίων
     speak: kakíoon
+    ipa: kaˈkiɔːn
     forms: { genitive: κακίονος }
     translation:
       - slechter
@@ -27,11 +30,13 @@ entries:
       - text: ὁ οἶνος κακίων ἐστὶν ἢ τὸ ὕδωρ.
         translation: De wijn is slechter dan het water.
         speak: ho oinos kakíoon estin è to hudoor.
+        ipa: ho ˈoi̯nos kaˈkiɔːn esˈtin ˈɛː ˈto ˈhydɔːr.
         source: generated
 
   - id: kreitton
     term: κρείττων
     speak: kréíttoon
+    ipa: ˈkreːttɔːn
     forms: { genitive: κρείττονος }
     translation:
       - beter, sterker
@@ -39,22 +44,26 @@ entries:
       - text: ὁ λέων κρείττων ἐστὶ τοῦ ἀνθρώπου.
         translation: De leeuw is sterker dan de mens.
         speak: ho léoon kréíttoon esti toe anthróópoe.
+        ipa: ho ˈleɔːn ˈkreːttɔːn esˈti ˈtuː antʰˈrɔːpuː.
         source: generated
 
   - id: malista
     term: μάλιστα
     speak: malista
+    ipa: ˈmalista
     translation:
       - het meest, vooral (bijwoord)
     examples:
       - text: τὸν ἀδελφὸν μάλιστα φιλῶ.
         translation: Ik houd het meest van mijn broer.
         speak: ton adelphón malista philóó.
+        ipa: ˈton adelˈpʰon ˈmalista pʰiˈlɔː.
         source: generated
 
   - id: megistos
     term: μέγιστος
     speak: mégistos
+    ipa: ˈmeɡistos
     translation:
       - grootst
       - zeer groot
@@ -63,11 +72,13 @@ entries:
       - text: ὁ Ζεὺς μέγιστος τῶν θεῶν ἐστιν.
         translation: Zeus is de grootste van de goden.
         speak: ho Dzeus mégistos toon theóón estin.
+        ipa: ho ˈzdeu̯s ˈmeɡistos ˈtɔːn tʰeˈɔːn estin.
         source: generated
 
   - id: beltion
     term: βελτίων
     speak: beltíoon
+    ipa: belˈtiɔːn
     forms: { genitive: βελτίονος }
     translation:
       - beter, bekwamer
@@ -75,11 +86,13 @@ entries:
       - text: ὁ υἱὸς βελτίων ἐστὶ τοῦ πατρός.
         translation: De zoon is bekwamer dan zijn vader.
         speak: ho huïós beltíoon esti toe patros.
+        ipa: ho hyi̯ˈos belˈtiɔːn esˈti ˈtuː paˈtros.
         source: generated
 
   - id: deilos
     term: δειλός
     speak: deilós
+    ipa: deːˈlos
     translation:
       - laf
       - ongelukkig
@@ -88,22 +101,26 @@ entries:
       - text: ὁ δειλὸς στρατιώτης φεύγει.
         translation: De laffe soldaat vlucht.
         speak: ho deilós stratióótès pheugei.
+        ipa: ho deːˈlos stratiˈɔːtɛːs ˈpʰeu̯ɡeː.
         source: generated
 
   - id: diaphero
     term: διαφέρω
     speak: diaphéroo
+    ipa: diaˈpʰerɔː
     translation:
       - verschillen
     examples:
       - text: οἱ ἀδελφοὶ πολὺ διαφέρουσιν.
         translation: De broers verschillen veel.
         speak: hoi adelphói polú diaphéroesin.
+        ipa: hoi̯ adelˈpʰoi̯ poˈly diaˈpʰeruːsin.
         source: generated
 
   - id: ephugon
     term: ἔφυγον (inf. φυγεῖν) (+ acc.)
     speak: éphugon
+    ipa: ˈepʰyɡon
     translation:
       - ik vluchtte (voor) (aor. van φεύγω)
     form_of: pheugo
@@ -111,11 +128,13 @@ entries:
       - text: τὸν λέοντα ἔφυγον.
         translation: Ik vluchtte voor de leeuw.
         speak: ton léonta éphugon.
+        ipa: ˈton ˈleonta ˈepʰyɡon.
         source: generated
 
   - id: e
     term: ἤ
     speak: è
+    ipa: ˈɛː
     translation:
       - of
       - dan (na comparatius)
@@ -124,59 +143,70 @@ entries:
       - text: ὁ ἀδελφὸς μείζων ἐστὶν ἢ ἐγώ.
         translation: Mijn broer is groter dan ik.
         speak: ho adelphós méídzoon estin è egóó.
+        ipa: ho adelˈpʰos ˈmeːzdɔːn esˈtin ˈɛː eˈɡɔː.
         source: generated
 
   - id: polemios
     term: πολέμιος, ὁ
     speak: polémios
+    ipa: poˈlemios
     translation:
       - vijand
     examples:
       - text: οἱ πολέμιοι τὴν πόλιν λαμβάνουσιν.
         translation: De vijanden nemen de stad in.
         speak: hoi polémioi tèn polin lambánoesin.
+        ipa: hoi̯ poˈlemioi̯ ˈtɛːn ˈpolin lamˈbanuːsin.
         source: generated
 
   - id: skopeo
     term: σκοπέω
     speak: skopéoo
+    ipa: skoˈpeɔː
     translation:
       - bekijken, letten op
     examples:
       - text: τὴν θάλατταν σκοποῦμεν.
         translation: We bekijken de zee.
         speak: tèn thálattan skopóémèn.
+        ipa: ˈtɛːn ˈtʰalattan skoˈpuːmen.
         source: generated
 
   - id: time
     term: τιμή, ἡ
     speak: timè
+    ipa: tiːˈmɛː
     translation:
       - eer, eerbewijs
     examples:
       - text: ὁ στρατηγὸς πολλὴν τιμὴν ἔχει.
         translation: De legeraanvoerder geniet veel eer.
         speak: ho stratègós pollèn timèn échei.
+        ipa: ho stratɛːˈɡos polˈlɛːn tiːˈmɛːn ˈekʰeː.
         source: generated
 
   - id: pheugo
     term: φεύγω, aor. ἔφυγον (+ acc.)
     speak: pheugoo
+    ipa: ˈpʰeu̯ɡɔː
     translation:
       - vluchten (voor)
     examples:
       - text: οἱ πολέμιοι φεύγουσιν.
         translation: De vijanden vluchten.
         speak: hoi polémioi phéugoesin.
+        ipa: hoi̯ poˈlemioi̯ ˈpʰeu̯ɡuːsin.
         source: generated
 
   - id: phug
     term: φυγ-
     speak: phug
+    ipa: pʰyɡ
     translation:
       - aoristusstam van φεύγω
     examples:
       - text: ἐθέλω φυγεῖν.
         translation: Ik wil vluchten.
         speak: ethéloo phugéín.
+        ipa: eˈtʰelɔː pʰyˈɡeːn.
         source: generated
