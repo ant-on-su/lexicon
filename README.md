@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="design/icon.png" alt="Lexicon logo" width="180">
+  <img src="design/icon_beta.png" alt="Lexicon logo" width="180">
 </p>
 
 <h1 align="center">Lexicon</h1>

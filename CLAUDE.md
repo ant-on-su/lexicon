@@ -24,7 +24,7 @@ After making changes, build and run lint and unit tests before calling a task do
 - `Race.kt`: pure race logic (board, refill, card picking). Compose snapshot state, no UI. `PENALTY_MS`, `RaceResult`.
 - `Options.kt`: `RaceOptions`, `FeedbackOptions`, `Prefs` (SharedPreferences: options per language, sound/vibration and best times), `bestKey()`.
 - `Speech.kt`: Learn's speaker: the word's audio file if there is one, else the phone's text-to-speech (not for Latin and Greek).
-- `LearnScreen.kt`: Learn: loading animation, then a pager over every entry of every unit (`WordPager`, shared with the mistakes), a units drawer on the right (`UnitDrawer`, shared with Check); the place is saved in `Prefs.learnAt`.
+- `LearnScreen.kt`: Learn: loading animation, then a pager over every entry of every unit (`WordPager`, shared with the mistakes; holding its counter scrubs through the unit or the mistakes, `Scrub`), a units drawer on the right (`UnitDrawer`, shared with Check); the place is saved in `Prefs.learnAt`.
 - `Check.kt`: pure Check logic (`Check`, `Question`): one unit's words in random order, options, hints, mistakes. `CheckScreen.kt`: its UI (`Asking`) and end-of-unit stats.
 - `MistakesScreen.kt`: Correct mistakes: the mistaken words (`Language.mistakenWords`) as a grid of cards, Learn's pager over them, and the "Test me" check with its outcome.
 - `Feedback.kt`: sound and vibration per `Cue` (countdown, go, correct, mistake, finish, new best). Built-in `Tone`s are synthesized in code (no audio files) and played from static `AudioTrack`s; phone sounds via `RingtoneManager`.

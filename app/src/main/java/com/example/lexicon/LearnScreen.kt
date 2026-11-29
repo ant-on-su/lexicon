@@ -4,8 +4,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -47,11 +50,27 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,6 +85,8 @@ import com.example.lexicon.ui.theme.Muted
 import com.example.lexicon.ui.theme.SoonGrey
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** One entry of the flat list of all entries of all units, with its position in its unit. */
@@ -146,24 +167,44 @@ private fun Words(
     }
 
     UnitDrawer(lang, color, page.unit, onPick = { i -> pager.scrollToPage(unitStarts[i]) }) {
-        WordPager(pager, { pages[it].entry }, lang, color, speech, "${page.index + 1} / ${page.unit.entries.size}")
+        val unitStart = pager.currentPage - page.index
+        WordPager(pager, { pages[it].entry }, lang, color, speech, unitStart until unitStart + page.unit.entries.size)
     }
 }
 
-/** The word cards of [pager], one [entry] per page, with Previous and Next around the [counter]. Speech stops at each page. */
+/**
+ * The word cards of [pager], one [entry] per page, with Previous and Next around a counter of the page among [words].
+ * Holding the counter and sliding left or right scrubs through [words] (see [Scrub]). Speech stops at each page.
+ * With [onEnd], Next becomes Done on the last page and runs it.
+ */
 @Composable
-fun ColumnScope.WordPager(pager: PagerState, entry: (Int) -> Entry, lang: Language, color: Color, speech: Speech, counter: String) {
+fun ColumnScope.WordPager(
+    pager: PagerState,
+    entry: (Int) -> Entry,
+    lang: Language,
+    color: Color,
+    speech: Speech,
+    words: IntRange,
+    onEnd: (() -> Unit)? = null,
+) {
     val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    var scrub by remember { mutableStateOf<Scrub?>(null) }
+    var area by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var counter by remember { mutableStateOf<LayoutCoordinates?>(null) }
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.collect { speech.stop() }
     }
-    HorizontalPager(
-        pager,
-        Modifier.weight(1f).fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 20.dp),
-        pageSpacing = 12.dp,
-    ) { i ->
-        WordCard(entry(i), lang, color, speech)
+    Box(Modifier.weight(1f).fillMaxWidth().onPlaced { area = it }) {
+        HorizontalPager(
+            pager,
+            Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            pageSpacing = 12.dp,
+        ) { i ->
+            WordCard(entry(i), lang, color, speech)
+        }
+        scrub?.let { ScrubTrack(it, { page -> entry(page).term }, color, Modifier.align(Alignment.BottomCenter)) }
     }
     Row(
         Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
@@ -171,15 +212,132 @@ fun ColumnScope.WordPager(pager: PagerState, entry: (Int) -> Entry, lang: Langua
     ) {
         val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
         StepButton("‹ Previous", Color.White, pager.currentPage > 0, Modifier.weight(1f)) { go(pager.targetPage - 1) }
-        Text(
-            counter,
-            Modifier.width(88.dp),
-            color = Muted,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-        )
-        StepButton("Next ›", color, pager.currentPage < pager.pageCount - 1, Modifier.weight(1f)) { go(pager.targetPage + 1) }
+        val at = scrub?.page ?: pager.currentPage
+        val size = words.last - words.first + 1
+        val scrubbing = if (size < 2) Modifier else Modifier
+            .clearAndSetSemantics {
+                contentDescription = "Words"
+                stateDescription = "${at - words.first + 1} of $size"
+                progressBarRangeInfo = ProgressBarRangeInfo(at.toFloat(), words.first.toFloat()..words.last.toFloat(), size - 2)
+                setProgress { value ->
+                    // TalkBack steps by one word; anything in between still moves at least one.
+                    val to = (if (value > at) ceil(value) else floor(value)).toInt().coerceIn(words)
+                    scope.launch { pager.scrollToPage(to) }
+                    true
+                }
+            }
+            .pointerInput(pager, words) {
+                fun x(position: Offset) = area!!.localPositionOf(counter!!, position).x
+                detectDragGesturesAfterLongPress(
+                    onDragStart = { position ->
+                        val margin = 20.dp.toPx()
+                        val width = area!!.size.width.toFloat()
+                        val dense = (width - 2 * margin) / size < 10.dp.toPx()
+                        scrub = Scrub(words, pager.currentPage, x(position), margin, width - margin, dense)
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    },
+                    onDragEnd = { scrub = null },
+                    onDragCancel = { scrub = null },
+                    onDrag = { change, _ ->
+                        change.consume()
+                        val s = scrub ?: return@detectDragGesturesAfterLongPress
+                        val to = s.pageAt(x(change.position))
+                        if (to != s.page) {
+                            s.page = to
+                            haptics.performHapticFeedback(
+                                if (s.dense) HapticFeedbackType.SegmentFrequentTick else HapticFeedbackType.SegmentTick,
+                            )
+                            scope.launch { pager.scrollToPage(to) }
+                        }
+                    },
+                )
+            }
+        Box(
+            Modifier
+                .width(88.dp)
+                .height(48.dp)
+                .onPlaced { counter = it }
+                .clip(RoundedCornerShape(50))
+                .background(Ink.copy(alpha = if (scrub != null) 0.14f else 0.06f))
+                .then(scrubbing),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "${at - words.first + 1} / $size",
+                color = if (scrub != null) Ink else Muted,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+        }
+        val last = pager.currentPage == pager.pageCount - 1
+        if (last && onEnd != null) StepButton("Done", color, true, Modifier.weight(1f), onEnd)
+        else StepButton("Next ›", color, !last, Modifier.weight(1f)) { go(pager.targetPage + 1) }
+    }
+}
+
+/**
+ * A scrub over the pages [words], held from page [from] with the finger at [startX], between the track ends [left]
+ * and [right] (x in the pager area). The pages before [from] spread evenly between [left] and [startX], those after
+ * between [startX] and [right], so every page is in reach without a jump at the start. [dense]: pages are close together.
+ */
+private class Scrub(val words: IntRange, val from: Int, startX: Float, val left: Float, val right: Float, val dense: Boolean) {
+    val startX = startX.coerceIn(left + 1, right - 1)
+    var page by mutableIntStateOf(from)
+
+    fun x(page: Int): Float = when {
+        page < from -> left + (startX - left) * (page - words.first) / (from - words.first)
+        page > from -> startX + (right - startX) * (page - from) / (words.last - from)
+        else -> startX
+    }
+
+    fun pageAt(x: Float): Int {
+        val at = x.coerceIn(left, right)
+        return when {
+            at < startX && from > words.first -> from - ((startX - at) / (startX - left) * (from - words.first)).roundToInt()
+            at > startX && from < words.last -> from + ((at - startX) / (right - startX) * (words.last - from)).roundToInt()
+            else -> from
+        }
+    }
+}
+
+/** The [scrub]'s track with a dot per page and a knob on the current one, under a bubble with its number and [term]. */
+@Composable
+private fun ScrubTrack(scrub: Scrub, term: (Int) -> String, color: Color, modifier: Modifier) {
+    val x = scrub.x(scrub.page)
+    Column(modifier.fillMaxWidth().padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            Modifier
+                // Centred over the knob, kept on screen.
+                .layout { measurable, constraints ->
+                    val bubble = measurable.measure(constraints.copy(minWidth = 0))
+                    layout(constraints.maxWidth, bubble.height) {
+                        bubble.place((x - bubble.width / 2).roundToInt().coerceIn(0, (constraints.maxWidth - bubble.width).coerceAtLeast(0)), 0)
+                    }
+                }
+                .padding(horizontal = 8.dp)
+                .background(Ink, RoundedCornerShape(50))
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("${scrub.page - scrub.words.first + 1}", color = Cream.copy(alpha = 0.6f), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(term(scrub.page), color = Cream, fontSize = 22.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Canvas(Modifier.fillMaxWidth().height(36.dp)) {
+            val y = size.height / 2
+            val pad = 16.dp.toPx()
+            drawRoundRect(
+                Cream,
+                Offset(scrub.left - pad, 0f),
+                Size(scrub.right - scrub.left + 2 * pad, size.height),
+                CornerRadius(size.height / 2),
+            )
+            drawLine(Ink.copy(alpha = 0.15f), Offset(scrub.left, y), Offset(scrub.right, y), 4.dp.toPx(), StrokeCap.Round)
+            for (page in scrub.words) drawCircle(Ink.copy(alpha = 0.4f), 2.5.dp.toPx(), Offset(scrub.x(page), y))
+            drawCircle(color, 11.dp.toPx(), Offset(x, y))
+            drawCircle(Ink, 11.dp.toPx(), Offset(x, y), style = Stroke(3.dp.toPx()))
+        }
     }
 }
 

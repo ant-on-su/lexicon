@@ -79,7 +79,7 @@ fun MistakesScreen(lang: Language, color: Color, speech: Speech, mistaken: List<
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            WordPager(pager, { mistaken[it].entry }, lang, color, speech, "${pager.currentPage + 1} / ${mistaken.size}")
+            WordPager(pager, { mistaken[it].entry }, lang, color, speech, mistaken.indices, onEnd = close)
         }
     } else {
         Column(Modifier.fillMaxSize()) {
