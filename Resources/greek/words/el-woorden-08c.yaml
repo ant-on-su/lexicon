@@ -8,98 +8,116 @@ entries:
   - id: athlios
     term: ἄθλιος
     speak: athlios
+    ipa: ˈatʰlios
     translation:
       - ongelukkig
     examples:
       - text: ὁ ἄθλιος δοῦλος δακρύει.
         translation: De ongelukkige slaaf huilt.
         speak: ho athlios doelos dakrúei.
+        ipa: ho ˈatʰlios ˈduːlos daˈkryːeː.
         source: generated
 
   - id: anti
     term: ἀντί + gen.
     speak: antí
+    ipa: anˈti
     translation:
       - in plaats van
     examples:
       - text: ἀντὶ οἴνου ὕδωρ πίνομεν.
         translation: In plaats van wijn drinken we water.
         speak: antí oinoe hudoor pínomèn.
+        ipa: anˈti ˈoi̯nuː ˈhydɔːr ˈpiːnomen.
         source: generated
 
   - id: aresko
     term: ἀρέσκω + dat.
     speak: areskoo
+    ipa: aˈreskɔː
     translation:
       - bevallen aan, in de smaak vallen bij
     examples:
       - text: ὁ οἶνος τῷ δεσπότῃ ἀρέσκει.
         translation: De wijn valt in de smaak bij de meester.
         speak: ho oinos too despótè areskei.
+        ipa: ho ˈoi̯nos ˈtɔː desˈpotɛː aˈreskeː.
         source: generated
 
   - id: ilion
     term: Ἴλιον, τό
     speak: Ilion
+    ipa: ˈiːlion
     translation:
       - Troje
     examples:
       - text: οἱ Ἀχαιοὶ τὸ Ἴλιον λαμβάνουσιν.
         translation: De Grieken nemen Troje in.
         speak: hoi Achaioí to Ilion lambánoesin.
+        ipa: hoi̯ akʰai̯ˈoi̯ ˈto ˈiːlion lamˈbanuːsin.
         source: generated
 
   - id: ouden
     term: οὐδέν
     speak: oedén
+    ipa: uːˈden
     translation:
       - helemaal niet
     examples:
       - text: οὐδὲν χαίρει.
         translation: Hij is helemaal niet blij.
         speak: oedén cháírei.
+        ipa: uːˈden ˈkʰai̯reː.
         source: generated
 
   - id: ouketi
     term: οὐκέτι
     speak: oekéti
+    ipa: uːˈketi
     translation:
       - niet meer
     examples:
       - text: ὁ ἄγγελος οὐκέτι πάρεστιν.
         translation: De bode is er niet meer.
         speak: ho angelos oekéti párestin.
+        ipa: ho ˈaŋɡelos uːˈketi ˈparestin.
         source: generated
 
   - id: bomos
     term: βωμός, ὁ
     speak: boomós
+    ipa: bɔːˈmos
     translation:
       - altaar
     examples:
       - text: ὁ βωμὸς ἱερός ἐστιν.
         translation: Het altaar is heilig.
         speak: ho boomós hierós estin.
+        ipa: ho bɔːˈmos hieˈros estin.
         source: generated
 
   - id: eunous
     term: εὔνους (2) (+ dat.)
     speak: eunoes
+    ipa: ˈeu̯nuːs
     translation:
       - goedgezind (aan)
     examples:
       - text: ὁ στρατηγὸς τοῖς στρατιώταις εὔνους ἐστίν.
         translation: De legeraanvoerder is de soldaten goedgezind.
         speak: ho stratègós tois stratióótais eunoes estín.
+        ipa: ho stratɛːˈɡos ˈtoi̯s stratiˈɔːtai̯s ˈeu̯nuːs esˈtin.
         source: generated
 
   - id: ede
     term: ἤδη
     speak: èdè
+    ipa: ˈɛːdɛː
     translation:
       - al, reeds
     examples:
       - text: ὁ ἄγγελος ἤδη ἥκει.
         translation: De bode is al gekomen.
         speak: ho angelos èdè hèkei.
+        ipa: ho ˈaŋɡelos ˈɛːdɛː ˈhɛːkeː.
         source: generated

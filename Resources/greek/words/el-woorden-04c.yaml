@@ -8,39 +8,46 @@ entries:
   - id: athanatos
     term: ἀθάνατος (2)
     speak: athánatos
+    ipa: aˈtʰanatos
     translation:
       - onsterfelijk
     examples:
       - text: οἱ θεοὶ ἀθάνατοί εἰσιν.
         translation: De goden zijn onsterfelijk.
         speak: hoi theói athánatoi eisin.
+        ipa: hoi̯ tʰeˈoi̯ aˈtʰanaˌtoi̯ eːsin.
         source: generated
 
   - id: allos
     term: ἄλλος, ἄλλη, ἄλλο
     speak: allos, allè, allo
+    ipa: ˈallos, ˈallɛː, ˈallo
     translation:
       - ander
     examples:
       - text: ἄλλον φίλον ζητῶ.
         translation: Ik zoek een andere vriend.
         speak: allon philon dzètóó.
+        ipa: ˈallon ˈpʰilon zdɛːˈtɔː.
         source: generated
 
   - id: krupto
     term: κρύπτω
     speak: kruptoo
+    ipa: ˈkryptɔː
     translation:
       - verbergen
     examples:
       - text: τὸν φίλον ἐν τῇ οἰκίᾳ κρύπτω.
         translation: Ik verberg de vriend in het huis.
         speak: ton philon en tè oikía kruptoo.
+        ipa: ˈton ˈpʰilon en ˈtɛː oi̯ˈkiaː ˈkryptɔː.
         source: generated
 
   - id: neos
     term: νέος, νέα, νέον
     speak: néos, néa, néon
+    ipa: ˈneos, ˈneaː, ˈneon
     translation:
       - nieuw
       - jong
@@ -49,37 +56,44 @@ entries:
       - text: ὁ δεσπότης νέος ἐστίν.
         translation: De meester is jong.
         speak: ho despótès néos estín.
+        ipa: ho desˈpotɛːs ˈneos esˈtin.
         source: generated
 
   - id: autika
     term: αὐτίκα
     speak: autíka
+    ipa: au̯ˈtika
     translation:
       - meteen, onmiddellijk
     examples:
       - text: ὁ δοῦλος αὐτίκα φεύγει.
         translation: De slaaf vlucht meteen.
         speak: ho doelos autíka pheugei.
+        ipa: ho ˈduːlos au̯ˈtika ˈpʰeu̯ɡeː.
         source: generated
 
   - id: ekastos
     term: ἕκαστος, ἑκάστη, ἕκαστον
     speak: hékastos, hekástè, hékaston
+    ipa: ˈhekastos, heˈkastɛː, ˈhekaston
     translation:
       - ieder
     examples:
       - text: ἕκαστος δοῦλος φόβον ἔχει.
         translation: Iedere slaaf is bang.
         speak: hékastos doelos phobon échei.
+        ipa: ˈhekastos ˈduːlos ˈpʰobon ˈekʰeː.
         source: generated
 
   - id: petra
     term: πέτρα, ἡ
     speak: pétra
+    ipa: ˈpetraː
     translation:
       - rots, rotsblok
     examples:
       - text: ἡ πέτρα μεγάλη ἐστίν.
         translation: Het rotsblok is groot.
         speak: hè pétra megálè estín.
+        ipa: hɛː ˈpetraː meˈɡalɛː esˈtin.
         source: generated

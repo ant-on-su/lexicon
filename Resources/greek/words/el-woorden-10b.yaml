@@ -8,17 +8,20 @@ entries:
   - id: lampros
     term: λαμπρός
     speak: lamprós
+    ipa: lamˈpros
     translation:
       - schitterend
     examples:
       - text: ὁ ἥλιος λαμπρός ἐστιν.
         translation: De zon is schitterend.
         speak: ho hèlios lamprós estin.
+        ipa: ho ˈhɛːlios lamˈpros estin.
         source: generated
 
   - id: archo
     term: ἄρχω + gen.
     speak: archoo
+    ipa: ˈarkʰɔː
     translation:
       - voorgaan, leiden
       - heersen over
@@ -27,22 +30,26 @@ entries:
       - text: ὁ ἡγεμὼν τῆς στρατιᾶς ἄρχει.
         translation: De aanvoerder leidt het leger.
         speak: ho hègemóón tès stratiás archei.
+        ipa: ho hɛːɡeˈmɔːn ˈtɛːs stratiˈaːs ˈarkʰeː.
         source: generated
 
   - id: dioko
     term: διώκω
     speak: dióókoo
+    ipa: diˈɔːkɔː
     translation:
       - achtervolgen
     examples:
       - text: ὁ λέων τὸν ἵππον διώκει.
         translation: De leeuw achtervolgt het paard.
         speak: ho léoon ton hippon dióókei.
+        ipa: ho ˈleɔːn ˈton ˈhippon diˈɔːkeː.
         source: generated
 
   - id: elauno
     term: ἐλαύνω
     speak: eláúnoo
+    ipa: eˈlau̯nɔː
     translation:
       - (voort)drijven
       - optrekken, marcheren
@@ -51,33 +58,39 @@ entries:
       - text: ὁ στρατηγὸς ἐπὶ τὴν πόλιν ἐλαύνει.
         translation: De legeraanvoerder trekt op naar de stad.
         speak: ho stratègós epí tèn polin eláúnei.
+        ipa: ho stratɛːˈɡos eˈpi ˈtɛːn ˈpolin eˈlau̯neː.
         source: generated
 
   - id: eu
     term: εὖ
     speak: eu
+    ipa: ˈeu̯
     translation:
       - goed (bijwoord)
     examples:
       - text: εὖ λέγεις.
         translation: Je spreekt goed.
         speak: eu légeis.
+        ipa: ˈeu̯ ˈleɡeːs.
         source: generated
 
   - id: pistos
     term: πιστός
     speak: pistós
+    ipa: pisˈtos
     translation:
       - trouw, betrouwbaar
     examples:
       - text: ὁ δοῦλος πιστός ἐστιν.
         translation: De slaaf is trouw.
         speak: ho doelos pistós estin.
+        ipa: ho ˈduːlos pisˈtos estin.
         source: generated
 
   - id: polis
     term: πόλις, ἡ
     speak: polis
+    ipa: ˈpolis
     forms: { accusative: πόλιν }
     translation:
       - stad
@@ -85,48 +98,57 @@ entries:
       - text: ἡ πόλις μεγάλη ἐστίν.
         translation: De stad is groot.
         speak: hè polis megálè estín.
+        ipa: hɛː ˈpolis meˈɡalɛː esˈtin.
         source: generated
 
   - id: proteron
     term: πρότερον
     speak: próteron
+    ipa: ˈproteron
     translation:
       - eerder (bijwoord)
     examples:
       - text: ὁ ἄγγελος πρότερον ἥκει.
         translation: De bode is eerder gekomen.
         speak: ho angelos próteron hèkei.
+        ipa: ho ˈaŋɡelos ˈproteron ˈhɛːkeː.
         source: generated
 
   - id: proteros
     term: πρότερος
     speak: próteros
+    ipa: ˈproteros
     translation:
       - eerder, vroeger
     examples:
       - text: ὁ πρότερος δεσπότης κακὸς ἦν.
         translation: De vorige meester was slecht.
         speak: ho próteros despótès kakós èn.
+        ipa: ho ˈproteros desˈpotɛːs kaˈkos ˈɛːn.
         source: generated
 
   - id: teleute
     term: τελευτή, ἡ
     speak: teleutè
+    ipa: teleu̯ˈtɛː
     translation:
       - einde
     examples:
       - text: ἡ τελευτὴ τοῦ πολέμου καλή ἐστιν.
         translation: Het einde van de oorlog is mooi.
         speak: hè teleutè toe polémoe kalè estin.
+        ipa: hɛː teleu̯ˈtɛː ˈtuː poˈlemuː kaˈlɛː estin.
         source: generated
 
   - id: phulatto
     term: φυλάττω
     speak: phulattoo
+    ipa: pʰyˈlattɔː
     translation:
       - bewaken
     examples:
       - text: οἱ στρατιῶται τὰς πύλας φυλάττουσιν.
         translation: De soldaten bewaken de poort.
         speak: hoi stratióótai tas pulas phuláttoesin.
+        ipa: hoi̯ stratiˈɔːtai̯ ˈtaːs ˈpylaːs pʰyˈlattuːsin.
         source: generated

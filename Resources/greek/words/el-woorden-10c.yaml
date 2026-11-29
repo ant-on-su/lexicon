@@ -8,116 +8,137 @@ entries:
   - id: adikos
     term: ἄδικος (2)
     speak: adikos
+    ipa: ˈadikos
     translation:
       - onrechtvaardig
     examples:
       - text: ὁ δεσπότης ἄδικός ἐστιν.
         translation: De meester is onrechtvaardig.
         speak: ho despótès adikos estin.
+        ipa: ho desˈpotɛːs ˈadiˌkos estin.
         source: generated
 
   - id: amphoteroi
     term: ἀμφότεροι
     speak: amphóteroi
+    ipa: amˈpʰoteroi̯
     translation:
       - beide(n)
     examples:
       - text: ἀμφότεροι φεύγουσιν.
         translation: Beiden vluchten.
         speak: amphóteroi phéugoesin.
+        ipa: amˈpʰoteroi̯ ˈpʰeu̯ɡuːsin.
         source: generated
 
   - id: thermos
     term: θερμός
     speak: thermós
+    ipa: tʰerˈmos
     translation:
       - warm
     examples:
       - text: τὸ ὕδωρ θερμόν ἐστιν.
         translation: Het water is warm.
         speak: to hudoor thermón estin.
+        ipa: ˈto ˈhydɔːr tʰerˈmon estin.
         source: generated
 
   - id: kalupto
     term: καλύπτω
     speak: kalúptoo
+    ipa: kaˈlyptɔː
     translation:
       - bedekken
     examples:
       - text: ἡ γυνὴ τὸ πρόσωπον καλύπτει.
         translation: De vrouw bedekt haar gezicht.
         speak: hè gunè to prósoopon kalúptei.
+        ipa: hɛː ɡyˈnɛː ˈto ˈprosɔːpon kaˈlypteː.
         source: generated
 
   - id: kata
     term: κατά + gen.
     speak: katá
+    ipa: kaˈta
     translation:
       - vanaf...naar beneden
     examples:
       - text: κατὰ τῆς πέτρας πίπτει.
         translation: Hij valt van het rotsblok naar beneden.
         speak: katá tès pétras piptei.
+        ipa: kaˈta ˈtɛːs ˈpetraːs ˈpiːpteː.
         source: generated
 
   - id: klao
     term: κλα(ί)ω  # CHECK
     speak: kláíoo
+    ipa: ˈklai̯ɔː
     translation:
       - huilen, wenen (om)
     examples:
       - text: ἡ δούλη κλαίει.
         translation: De slavin huilt.
         speak: hè doelè kláíei.
+        ipa: hɛː ˈduːlɛː ˈklai̯eː.
         source: generated
 
   - id: krino
     term: κρίνω
     speak: krinoo
+    ipa: ˈkriːnɔː
     translation:
       - oordelen, beoordelen
     examples:
       - text: ὁ δεσπότης τὸ ἔργον κρίνει.
         translation: De meester beoordeelt het werk.
         speak: ho despótès to ergon krinei.
+        ipa: ho desˈpotɛːs ˈto ˈerɡon ˈkriːneː.
         source: generated
 
   - id: manthano
     term: μανθάνω
     speak: manthánoo
+    ipa: manˈtʰanɔː
     translation:
       - leren kennen, begrijpen, vernemen
     examples:
       - text: τὴν ἀλήθειαν μανθάνομεν.
         translation: We komen de waarheid te weten.
         speak: tèn alètheian manthánomèn.
+        ipa: ˈtɛːn aˈlɛːtʰeːan manˈtʰanomen.
         source: generated
 
   - id: doule
     term: δούλη, ἡ
     speak: doelè
+    ipa: ˈduːlɛː
     translation:
       - slavin
     examples:
       - text: ἡ δούλη τὸ δεῖπνον φέρει.
         translation: De slavin brengt de maaltijd.
         speak: hè doelè to deipnon phérei.
+        ipa: hɛː ˈduːlɛː ˈto ˈdeːpnon ˈpʰereː.
         source: generated
 
   - id: prosopon
     term: πρόσωπον, τό
     speak: prósoopon
+    ipa: ˈprosɔːpon
     translation:
       - gezicht
     examples:
       - text: τὸ πρόσωπον τῆς κόρης καλόν ἐστιν.
         translation: Het gezicht van het meisje is mooi.
         speak: to prósoopon tès korès kalón estin.
+        ipa: ˈto ˈprosɔːpon ˈtɛːs ˈkorɛːs kaˈlon estin.
         source: generated
 
   - id: cheir
     term: χείρ, ἡ, dat. mv. χερσί(ν)
     speak: cheir
+    ipa: ˈkʰeːr
     forms: { genitive: χειρός }
     translation:
       - hand, arm
@@ -125,4 +146,5 @@ entries:
       - text: τὸν παῖδα τῇ χειρὶ ἄγει.
         translation: Hij leidt het kind aan de hand.
         speak: ton paida tè cheirí agei.
+        ipa: ˈton ˈpai̯da ˈtɛː kʰeːˈri ˈaɡeː.
         source: generated

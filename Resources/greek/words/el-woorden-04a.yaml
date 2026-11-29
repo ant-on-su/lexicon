@@ -8,153 +8,181 @@ entries:
   - id: thnetos
     term: θνητός
     speak: thnètós
+    ipa: tʰnɛːˈtos
     translation:
       - sterfelijk
     examples:
       - text: ὁ ἄνθρωπος θνητός ἐστιν.
         translation: De mens is sterfelijk.
         speak: ho ánthroopos thnètós estin.
+        ipa: ho ˈantʰrɔːpos tʰnɛːˈtos estin.
         source: generated
 
   - id: kephale
     term: κεφαλή, ἡ
     speak: kephalè
+    ipa: kepʰaˈlɛː
     translation:
       - hoofd, kop
     examples:
       - text: τὸ θηρίον μεγάλην κεφαλὴν ἔχει.
         translation: Het beest heeft een grote kop.
         speak: to thèríon megálèn kephalèn échei.
+        ipa: ˈto tʰɛːˈrion meˈɡalɛːn kepʰaˈlɛːn ˈekʰeː.
         source: generated
 
   - id: makros
     term: μακρός, μακρά, μακρόν
     speak: makrós, makrá, makrón
+    ipa: maˈkros, maˈkraː, maˈkron
     translation:
       - lang
     examples:
       - text: μακρὰν ὁδὸν βαίνομεν.
         translation: We gaan een lange weg.
         speak: makrán hodon báínomèn.
+        ipa: maˈkraːn hoˈdon ˈbai̯nomen.
         source: generated
 
   - id: megas
     term: μέγας, μεγάλη, μέγα
     speak: mégas, megálè, méga
+    ipa: ˈmeɡas, meˈɡalɛː, ˈmeɡa
     translation:
       - groot
     examples:
       - text: ὁ θεὸς μέγας ἐστίν.
         translation: De god is groot.
         speak: ho theós mégas estín.
+        ipa: ho tʰeˈos ˈmeɡas esˈtin.
         source: generated
 
   - id: men
     term: μέν
     speak: men
+    ipa: ˈmen
     translation:
       - geeft aan dat er nóg een zin komt; die tweede zin begint met δέ; μέν blijft onvertaald
     examples:
       - text: ὁ μὲν δοῦλος φεύγει, ὁ δὲ δεσπότης μένει.
         translation: De slaaf vlucht, de meester blijft.
         speak: ho men doelos pheugei, ho dè despótès ménei.
+        ipa: ho ˈmen ˈduːlos ˈpʰeu̯ɡeː, ho ˈde desˈpotɛːs ˈmeneː.
         source: generated
 
   - id: mia
     term: μία
     speak: mía
+    ipa: ˈmia
     translation:
       - één (vrouwelijk)
     examples:
       - text: μίαν κεφαλὴν ἔχω.
         translation: Ik heb één hoofd.
         speak: mían kephalèn échoo.
+        ipa: ˈmian kepʰaˈlɛːn ˈekʰɔː.
         source: generated
 
   - id: ouden
     term: οὐδέν
     speak: oedén
+    ipa: uːˈden
     translation:
       - niets
     examples:
       - text: οὐδὲν ἔχω.
         translation: Ik heb niets.
         speak: oedén échoo.
+        ipa: uːˈden ˈekʰɔː.
         source: generated
 
   - id: deinos
     term: δεινός, δεινή, δεινόν
     speak: deinós, deinè, deinón
+    ipa: deːˈnos, deːˈnɛː, deːˈnon
     translation:
       - verschrikkelijk, geducht
     examples:
       - text: τὸ θηρίον δεινόν ἐστιν.
         translation: Het beest is verschrikkelijk.
         speak: to thèríon deinón estin.
+        ipa: ˈto tʰɛːˈrion deːˈnon estin.
         source: generated
 
   - id: entautha
     term: ἐνταῦθα
     speak: entáútha
+    ipa: enˈtau̯tʰa
     translation:
       - daar
     examples:
       - text: ἐνταῦθα οἰκεῖ ὁ φίλος.
         translation: Daar woont de vriend.
         speak: entáútha oikéí ho philos.
+        ipa: enˈtau̯tʰa oi̯ˈkeː ho ˈpʰilos.
         source: generated
 
   - id: epeita
     term: ἔπειτα
     speak: épeita
+    ipa: ˈepeːta
     translation:
       - daarna, vervolgens
     examples:
       - text: ἔπειτα φεύγομεν.
         translation: Daarna vluchten we.
         speak: épeita phéugomèn.
+        ipa: ˈepeːta ˈpʰeu̯ɡomen.
         source: generated
 
   - id: eurisko
     term: εὑρίσκω
     speak: heurískoo
+    ipa: heu̯ˈriskɔː
     translation:
       - vinden, ontdekken, aantreffen
     examples:
       - text: τὸν φίλον ἐν τῇ οἰκίᾳ εὑρίσκω.
         translation: Ik vind de vriend in het huis.
         speak: ton philon en tè oikía heurískoo.
+        ipa: ˈton ˈpʰilon en ˈtɛː oi̯ˈkiaː heu̯ˈriskɔː.
         source: generated
 
   - id: zeteo
     term: ζητέω
     speak: dzètéoo
+    ipa: zdɛːˈteɔː
     translation:
       - zoeken
     examples:
       - text: τί ζητεῖς;
         translation: Wat zoek je?
         speak: ti dzètéís?
+        ipa: ˈti zdɛːˈteːs?
         source: generated
 
   - id: philos
     term: φίλος, ὁ
     speak: philos
+    ipa: ˈpʰilos
     translation:
       - vriend
     examples:
       - text: ὁ φίλος τὸν δοῦλον καλεῖ.
         translation: De vriend roept de slaaf.
         speak: ho philos ton doelon kaléí.
+        ipa: ho ˈpʰilos ˈton ˈduːlon kaˈleː.
         source: generated
 
   - id: phoberos
     term: φοβερός, φοβερά, φοβερόν
     speak: phoberós, phoberá, phoberón
+    ipa: pʰobeˈros, pʰobeˈraː, pʰobeˈron
     translation:
       - angstaanjagend
     examples:
       - text: τὸ θηρίον φοβερόν ἐστιν.
         translation: Het beest is angstaanjagend.
         speak: to thèríon phoberón estin.
+        ipa: ˈto tʰɛːˈrion pʰobeˈron estin.
         source: generated

@@ -8,182 +8,215 @@ entries:
   - id: airo
     term: αἴρω, aor. ἦρα
     speak: áíroo
+    ipa: ˈai̯rɔː
     translation:
       - optillen, oppakken
     examples:
       - text: ὁ δοῦλος τὴν πέτραν αἴρει.
         translation: De slaaf tilt het rotsblok op.
         speak: ho doelos tèn pétran áírei.
+        ipa: ho ˈduːlos ˈtɛːn ˈpetraːn ˈai̯reː.
         source: generated
 
   - id: andreia
     term: ἀνδρεία, ἡ
     speak: andréía
+    ipa: anˈdreːaː
     translation:
       - moed, dapperheid
     examples:
       - text: ἡ ἀνδρεία τοῦ φίλου μεγάλη ἐστίν.
         translation: De moed van de vriend is groot.
         speak: hè andréía toe philoe megálè estín.
+        ipa: hɛː anˈdreːaː ˈtuː ˈpʰiluː meˈɡalɛː esˈtin.
         source: generated
 
   - id: anemos
     term: ἄνεμος, ὁ
     speak: ánemos
+    ipa: ˈanemos
     translation:
       - wind
     examples:
       - text: ὁ ἄνεμος ἰσχυρός ἐστιν.
         translation: De wind is sterk.
         speak: ho ánemos ischurós estin.
+        ipa: ho ˈanemos iskʰyːˈros estin.
         source: generated
 
   - id: emin
     term: ἡμῖν
     speak: hèmín
+    ipa: hɛːˈmiːn
     translation:
       - (aan/voor) ons (dativus pers. vnw.)
     examples:
       - text: ἡ θεὸς ἡμῖν δῶρα παρέχει.
         translation: De godin geeft ons geschenken.
         speak: hè theós hèmín doora paréchei.
+        ipa: hɛː tʰeˈos hɛːˈmiːn ˈdɔːra paˈrekʰeː.
         source: generated
 
   - id: theos
     term: θεός, ἡ
     speak: theós
+    ipa: tʰeˈos
     translation:
       - godin
     examples:
       - text: ἡ θεὸς τὸ πλοῖον σῴζει.
         translation: De godin redt het schip.
         speak: hè theós to plóíon sóódzei.
+        ipa: hɛː tʰeˈos ˈto ˈploi̯on ˈsɔːzdeː.
         source: generated
 
   - id: katheudo
     term: καθεύδω
     speak: katheudoo
+    ipa: kaˈtʰeu̯dɔː
     translation:
       - slapen
     examples:
       - text: τὸ τέκνον καθεύδει.
         translation: Het kind slaapt.
         speak: to teknon katheudei.
+        ipa: ˈto ˈteknon kaˈtʰeu̯deː.
         source: generated
 
   - id: monos
     term: μόνος
     speak: monos
+    ipa: ˈmonos
     translation:
       - alleen
     examples:
       - text: μόνος ἐν τῇ νήσῳ μένω.
         translation: Ik blijf alleen op het eiland.
         speak: monos en tè nèsoo ménoo.
+        ipa: ˈmonos en ˈtɛː ˈnɛːsɔː ˈmenɔː.
         source: generated
 
   - id: nesos
     term: νῆσος, ἡ
     speak: nèsos
+    ipa: ˈnɛːsos
     translation:
       - eiland
     examples:
       - text: ἡ νῆσος μικρά ἐστιν.
         translation: Het eiland is klein.
         speak: hè nèsos mikrá estin.
+        ipa: hɛː ˈnɛːsos miːˈkraː estin.
         source: generated
 
   - id: bia
     term: βία, ἡ
     speak: bía
+    ipa: ˈbiaː
     translation:
       - kracht, geweld
     examples:
       - text: βίᾳ εἰς τὴν οἰκίαν εἰσβαίνουσιν.
         translation: Met geweld gaan ze het huis binnen.
         speak: bía eis tèn oikían eisbáínoesin.
+        ipa: ˈbiaː eːs ˈtɛːn oi̯ˈkiaːn eːzˈbai̯nuːsin.
         source: generated
 
   - id: eisbaino
     term: εἰσβαίνω
     speak: eisbáínoo
+    ipa: eːzˈbai̯nɔː
     translation:
       - ingaan, komen in
     examples:
       - text: εἰς τὸ πλοῖον εἰσβαίνομεν.
         translation: We gaan aan boord van het schip.
         speak: eis to plóíon eisbáínomèn.
+        ipa: eːs ˈto ˈploi̯on eːzˈbai̯nomen.
         source: generated
 
   - id: ekbaino
     term: ἐκβαίνω
     speak: ekbáínoo
+    ipa: ekˈbai̯nɔː
     translation:
       - gaan uit
     examples:
       - text: ἐκ τοῦ πλοίου ἐκβαίνουσιν.
         translation: Ze gaan van het schip af.
         speak: ek toe plóíoe ekbáínoesin.
+        ipa: ek ˈtuː ˈploi̯uː ekˈbai̯nuːsin.
         source: generated
 
   - id: exo
     term: ἔξω
     speak: eksoo
+    ipa: ˈeksɔː
     translation:
       - buiten
     examples:
       - text: ὁ ἵππος ἔξω μένει.
         translation: Het paard blijft buiten.
         speak: ho hippos eksoo ménei.
+        ipa: ho ˈhippos ˈeksɔː ˈmeneː.
         source: generated
 
   - id: emas
     term: ἡμᾶς
     speak: hèmás
+    ipa: hɛːˈmaːs
     translation:
       - ons (accusativus pers. vnw.)
     examples:
       - text: ὁ φίλος ἡμᾶς καλεῖ.
         translation: De vriend roept ons.
         speak: ho philos hèmás kaléí.
+        ipa: ho ˈpʰilos hɛːˈmaːs kaˈleː.
         source: generated
 
   - id: parthenos
     term: παρθένος, ἡ
     speak: parthénos
+    ipa: parˈtʰenos
     translation:
       - (ongetrouwd) meisje, maagd
     examples:
       - text: ἡ παρθένος καλή ἐστιν.
         translation: Het meisje is mooi.
         speak: hè parthénos kalè estin.
+        ipa: hɛː parˈtʰenos kaˈlɛː estin.
         source: generated
 
   - id: soteria
     term: σωτηρία, ἡ
     speak: sootèría
+    ipa: sɔːtɛːˈriaː
     translation:
       - redding, behoud
     examples:
       - text: σωτηρίαν ζητοῦμεν.
         translation: We zoeken redding.
         speak: sootèrían dzètóémèn.
+        ipa: sɔːtɛːˈriaːn zdɛːˈtuːmen.
         source: generated
 
   - id: telos
     term: τέλος
     speak: telos
+    ipa: ˈtelos
     translation:
       - ten slotte (bijwoord)
     examples:
       - text: τέλος ἐκ τῆς νήσου φεύγομεν.
         translation: Ten slotte vluchten we van het eiland.
         speak: telos ek tès nèsoe phéugomèn.
+        ipa: ˈtelos ek ˈtɛːs ˈnɛːsuː ˈpʰeu̯ɡomen.
         source: generated
 
   - id: era
     term: ἦρα (inf. ἆραι)
     speak: èra
+    ipa: ˈɛːraː
     translation:
       - ik tilde op, ik pakte op (aor. van αἴρω)  # CHECK
     form_of: airo
@@ -191,4 +224,5 @@ entries:
       - text: τὴν πέτραν ἦρα.
         translation: Ik tilde het rotsblok op.
         speak: tèn pétran èra.
+        ipa: ˈtɛːn ˈpetraːn ˈɛːraː.
         source: generated

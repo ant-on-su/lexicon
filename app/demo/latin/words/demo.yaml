@@ -5,167 +5,123 @@ meta:
   translation_language: nl
 
 entries:
-  - id: cura
-    term: cura
-    translation:
-      - zorg
-
-  - id: princeps
-    term: princeps
-    forms: { genitive: principis, gender: m }
-    translation:
-      - de eerste, leider
-      - keizer
-    card_per_sense: true
-
-  - id: pax
-    term: pax
-    forms: { genitive: pacis, gender: v }
-    translation:
-      - vrede
-
-  - id: bellum
-    term: bellum
-    translation:
-      - oorlog
-
-  - id: urbs
-    term: urbs
-    forms: { genitive: urbis, gender: v }
-    translation:
-      - stad
-      - dé stad, Rome
-    card_per_sense: true
-
-  - id: hostis
-    term: hostis
-    forms: { genitive: hostis, gender: m }
-    translation:
-      - vijand
-
-  - id: dux
-    term: dux
-    forms: { genitive: ducis, gender: m }
-    translation:
-      - leider
-
-  - id: populus
-    term: populus
-    translation:
-      - volk
-
-  - id: ius
-    term: ius
-    forms: { genitive: iuris, gender: o }
-    translation:
-      - recht
-
-  - id: sicut
-    term: sicut
-    translation:
-      - zoals
-
-  - id: novus
-    term: novus, -a, -um
-    translation:
-      - nieuw
-
-  - id: scelus
-    term: scelus
-    forms: { genitive: sceleris, gender: o }
-    translation:
-      - misdaad
-
-  - id: virtus
-    term: virtus
-    forms: { genitive: virtutis, gender: v }
-    translation:
-      - deugd, goede eigenschap
-      - moed, dapperheid
-    card_per_sense: true
-
-  - id: vinco
-    term: vinco (vincĕre)
-    forms: { perfect: vici }
-    translation:
-      - overwinnen, overtreffen
-
-  - id: laetus
-    term: laetus, -a, -um
-    translation:
-      - blij, vrolijk, opgewekt
-
-  - id: regia
-    term: regia
-    translation:
-      - paleis
-
-  - id: donum
-    term: donum
-    translation:
-      - geschenk
-
-  - id: statim
-    term: statim
-    translation:
-      - meteen
-
-  - id: cibus
-    term: cibus
-    translation:
-      - voedsel, eten
-
-  - id: mensa
-    term: mensa
-    translation:
-      - tafel
-
-  - id: nunc
-    term: nunc
-    translation:
-      - nu
-
-  - id: rex
-    term: rex
-    translation:
-      - koning
-
-  - id: vinum
-    term: vinum
-    translation:
-      - wijn
-
-  - id: servus
-    term: servus
-    translation:
-      - slaaf
-
-  - id: aurum
-    term: aurum
-    translation:
-      - goud
-
-  - id: victoria
-    term: victoria
-    translation:
-      - overwinning
-
-  - id: mons
-    term: mons
-    translation:
-      - berg
-
-  - id: deus
-    term: deus
-    translation:
-      - god
-
   - id: silva
     term: silva
+    speak: silwa
     translation:
       - bos
+    examples:
+      - text: Silva magna et obscura est.
+        translation: Het bos is groot en donker.
+        speak: Silwa mangna et obscura est.
+        source: generated
 
-  - id: videt
-    term: videt (vidēre)
+  - id: homo
+    term: homo
+    speak: homo
+    forms: { genitive: hominis, gender: m }
     translation:
-      - hij/zij/het ziet
+      - mens
+      - man
+    card_per_sense: true
+    examples:
+      - text: Homo in agro laborat.
+        translation: Een man zwoegt op de akker.
+        speak: Homo in agro laborat.
+        source: generated
+
+  - id: specto
+    term: specto (spectare)
+    speak: specto
+    translation:
+      - kijken naar, zien
+    examples:
+      - text: Liberi deam spectant.
+        translation: De kinderen kijken naar de godin.
+        speak: Lìberi deam spectant.
+        source: generated
+
+  - id: nuntius
+    term: nuntius
+    speak: nùntius
+    translation:
+      - bode
+      - bericht
+    card_per_sense: true
+    examples:
+      - text: Nuntius regi victoriam narrat.
+        translation: De bode vertelt de koning over de overwinning.
+        speak: Nùntius reghi wictòriam narrat.
+        source: generated
+
+  - id: castra
+    term: castra (mv.)
+    speak: castra
+    forms: { gender: o }
+    translation:
+      - legerkamp
+    examples:
+      - text: Romani in castris sunt.
+        translation: De Romeinen zijn in het legerkamp.
+        speak: Romani in castris sunt.
+        source: generated
+
+  - id: amicus
+    term: amicus
+    speak: amicus
+    translation:
+      - vriend
+    examples:
+      - text: Amicus meus Romanus est.
+        translation: Mijn vriend is een Romein.
+        speak: Amicus meus Romanus est.
+        source: generated
+
+  - id: mors
+    term: mors
+    speak: mors
+    forms: { genitive: mortis, gender: v }
+    translation:
+      - dood
+    examples:
+      - text: Romani mortem non timent.
+        translation: De Romeinen zijn niet bang voor de dood.
+        speak: Romani mortem non timent.
+        source: generated
+
+  - id: puto
+    term: puto (putare)
+    speak: puto
+    translation:
+      - menen
+      - (+ 2 acc.) beschouwen als
+    card_per_sense: true
+    examples:
+      - text: Puto te fortem esse.
+        translation: Ik meen dat jij dapper bent.
+        speak: Puto te fortem esse.
+        source: generated
+
+  - id: vox
+    term: vox
+    speak: wocs
+    forms: { genitive: vocis, gender: v }
+    translation:
+      - stem, woord
+    examples:
+      - text: Vocem patris audio.
+        translation: Ik hoor de stem van mijn vader.
+        speak: Wochem patris àudio.
+        source: generated
+
+  - id: iudex
+    term: iudex
+    speak: iudecs
+    forms: { genitive: iudicis, gender: m }
+    translation:
+      - rechter
+    examples:
+      - text: Iudex servum liberat.
+        translation: De rechter laat de slaaf vrij.
+        speak: Iudecs serwum lìberat.
+        source: generated

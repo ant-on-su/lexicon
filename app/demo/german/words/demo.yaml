@@ -5,175 +5,92 @@ meta:
   translation_language: nl
 
 entries:
-  - id: adresse
-    term: die Adresse
-    translation:
-      - het adres
-
   - id: alter
     term: das Alter
     translation:
       - de leeftijd
+    examples:
+      - text: Name, Alter und Adresse, bitte.
+        translation: Naam, leeftijd en adres, alsjeblieft.
+        source: generated
 
-  - id: auch
-    term: auch
+  - id: eltern
+    term: die Eltern
     translation:
-      - ook
+      - de ouders
+    examples:
+      - text: Meine Eltern arbeiten in Amsterdam.
+        translation: Mijn ouders werken in Amsterdam.
+        source: generated
 
-  - id: autobahn
-    term: die Autobahn
+  - id: immer
+    term: immer
     translation:
-      - de snelweg
+      - altijd
+    examples:
+      - text: Am Freitag essen wir immer Pizza.
+        translation: Op vrijdag eten we altijd pizza.
+        source: generated
 
-  - id: besuchen
-    term: besuchen
+  - id: mittwoch
+    term: der Mittwoch
     translation:
-      - bezoeken
+      - de woensdag
+    examples:
+      - text: Am Mittwoch habe ich nachmittags frei.
+        translation: Op woensdagmiddag ben ik vrij.
+        source: generated
 
-  - id: danke
-    term: danke
+  - id: achtung
+    term: Achtung!
     translation:
-      - dank je, dank u
+      - Pas op!
+    examples:
+      - text: Achtung, da kommt ein Auto!
+        translation: Pas op, daar komt een auto!
+        source: generated
 
-  - id: deutschland
-    term: Deutschland
+  - id: passieren
+    term: passieren
     translation:
-      - Duitsland
+      - gebeuren
+    examples:
+      - text: Hier passiert immer etwas.
+        translation: Hier gebeurt altijd iets.
+        source: generated
 
-  - id: fahren
-    term: fahren
+  - id: daneben
+    term: daneben
     translation:
-      - rijden
-
-  - id: familie
-    term: die Familie
-    translation:
-      - het gezin
-
-  - id: kind
-    term: das Kind
-    forms: { plural: die Kinder }
-    translation:
-      - het kind
-    translation_forms: { plural: de kinderen }
-
-  - id: mutter
-    term: die Mutter
-    translation:
-      - de moeder
-
-  - id: reise
-    term: die Reise
-    translation:
-      - de reis
-
-  - id: sohn
-    term: der Sohn
-    forms: { plural: die Söhne }
-    translation:
-      - de zoon
-    translation_forms: { plural: de zoons }
-
-  - id: tochter
-    term: die Tochter
-    forms: { plural: die Töchter }
-    translation:
-      - de dochter
-    translation_forms: { plural: de dochters }
-
-  - id: tourist
-    term: der Tourist
-    translation:
-      - de toerist
-
-  - id: urlaub
-    term: der Urlaub
-    translation:
-      - de vakantie
-
-  - id: vater
-    term: der Vater
-    translation:
-      - de vader
-
-  - id: dorf
-    term: das Dorf
-    forms: { plural: die Dörfer }
-    translation:
-      - het dorp
-    translation_forms: { plural: de dorpen }
-
-  - id: fertig
-    term: fertig
-    translation:
-      - klaar
-
-  - id: gern
-    term: gern
-    translation:
-      - graag
-
-  - id: haus
-    term: das Haus
-    forms: { plural: die Häuser }
-    translation:
-      - het huis
-    translation_forms: { plural: de huizen }
-
-  - id: kueche
-    term: die Küche
-    translation:
-      - de keuken
+      - ernaast
+    examples:
+      - text: Da ist der Tisch und daneben steht ein Stuhl.
+        translation: Daar is de tafel en ernaast staat een stoel.
+        source: generated
 
   - id: kuehlschrank
     term: der Kühlschrank
     translation:
       - de koelkast
+    examples:
+      - text: Die Milch steht im Kühlschrank.
+        translation: De melk staat in de koelkast.
+        source: generated
 
-  - id: schrank
-    term: der Schrank
+  - id: verpassen
+    term: verpassen
     translation:
-      - de kast
+      - missen
+    examples:
+      - text: Schnell, sonst verpassen wir den Zug!
+        translation: Snel, anders missen we de trein!
+        source: generated
 
-  - id: stadt
-    term: die Stadt
-    forms: { plural: die Städte }
+  - id: butter
+    term: die Butter
     translation:
-      - de stad
-    translation_forms: { plural: de steden }
-
-  - id: tisch
-    term: der Tisch
-    translation:
-      - de tafel
-
-  - id: stuhl
-    term: der Stuhl
-    forms: { plural: die Stühle }
-    translation:
-      - de stoel
-    translation_forms: { plural: de stoelen }
-
-  - id: tuer
-    term: die Tür
-    forms: { plural: die Türen }
-    translation:
-      - de deur
-    translation_forms: { plural: de deuren }
-
-  - id: weil
-    term: weil
-    translation:
-      - omdat
-
-  - id: wohnen
-    term: wohnen
-    translation:
-      - wonen
-
-  - id: zimmer
-    term: das Zimmer
-    forms: { plural: die Zimmer }
-    translation:
-      - de kamer
-    translation_forms: { plural: de kamers }
+      - de boter
+    examples:
+      - text: Ich esse mein Brötchen mit Butter.
+        translation: Ik eet mijn broodje met boter.
+        source: generated

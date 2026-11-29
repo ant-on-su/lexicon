@@ -192,6 +192,17 @@ class WordsTest {
     }
 
     @Test
+    fun demoHasAudioForLatinAndGreek() {
+        listOf("latin", "greek").forEach { lang ->
+            File("demo/$lang/words").listFiles()!!.map { parseUnit(it.readText(), it.nameWithoutExtension) }.forEach { unit ->
+                unit.entries.flatMap { entry -> listOf(entry.audio) + entry.examples.map { it.audio } }.forEach { path ->
+                    assertTrue("demo/$lang/audio/$path is missing", File("demo/$lang/audio/$path").isFile)
+                }
+            }
+        }
+    }
+
+    @Test
     fun languagesUseTheirOwnNames() {
         val files = File("demo").walkTopDown().filter { it.extension == "yaml" }.map { file ->
             UnitFile(file.parentFile!!.parentFile!!.name, file.name) { file.readText() }
