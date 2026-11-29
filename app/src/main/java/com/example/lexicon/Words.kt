@@ -67,7 +67,7 @@ data class Language(
     val units: List<WordUnit>,
     /** The words' language code, such as "fr". */
     val code: String? = null,
-    /** The files in the language's `audio/` folder, by path inside it ("unit/entry.mp3"), as content URIs. */
+    /** The files in the language's `audio/` folder, by path inside it ("unit/entry.mp3"), as content or [ASSET_URI] URIs. */
     val audio: Map<String, String> = emptyMap(),
 ) {
     val hasGender = units.any { unit -> unit.cards.any { it.gender != null } }
@@ -211,6 +211,19 @@ fun assetFiles(assets: AssetManager): List<UnitFile> =
         }
     }
 
+/** Prefix of the demo's audio files, which [Speech] plays from the assets. */
+const val ASSET_URI = "file:///android_asset/"
+
+/** Every file in the demo language's `audio/` asset folder, by path inside `audio/`, as [ASSET_URI] URIs. */
+fun assetAudio(assets: AssetManager, folder: String): Map<String, String> {
+    fun files(path: String): List<String> {
+        val children = assets.list("$folder/audio/$path").orEmpty()
+        return if (children.isEmpty()) listOf(path) else children.flatMap { files(if (path.isEmpty()) it else "$path/$it") }
+    }
+
+    return files("").filter { it.isNotEmpty() }.associateWith { "$ASSET_URI$folder/audio/$it" }
+}
+
 private class Doc(val id: String, val name: String, val isDir: Boolean)
 
 private fun ContentResolver.children(tree: Uri, parent: String = DocumentsContract.getTreeDocumentId(tree)): List<Doc> {
@@ -275,7 +288,7 @@ fun loadLibrary(context: Context, folder: Uri?): Library {
     }.orEmpty()
     val languages = loadLanguages(folderFiles, problems).map { it.copy(audio = audio[it.folder].orEmpty()) }.ifEmpty {
         if (folder != null) problems += "No usable <language>/words/*.yaml files in the word folder: showing the demo words"
-        loadLanguages(assetFiles(context.assets), problems)
+        loadLanguages(assetFiles(context.assets), problems).map { it.copy(audio = assetAudio(context.assets, it.folder)) }
     }
     return Library(languages, name, problems)
 }

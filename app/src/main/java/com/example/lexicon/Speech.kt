@@ -37,7 +37,7 @@ class Speech(private val context: Context) {
         return tts.isLanguageAvailable(Locale.forLanguageTag(code)) >= TextToSpeech.LANG_AVAILABLE
     }
 
-    /** Plays [audio], a content URI, or else says [text] with the phone's voice for [code]. */
+    /** Plays [audio], a content or [ASSET_URI] URI, or else says [text] with the phone's voice for [code]. */
     fun say(text: String, code: String?, audio: String?) {
         stop()
         if (audio != null) {
@@ -50,7 +50,11 @@ class Speech(private val context: Context) {
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build(),
                 )
-                player.setDataSource(context, audio.toUri())
+                if (audio.startsWith(ASSET_URI)) {
+                    context.assets.openFd(audio.removePrefix(ASSET_URI)).use { player.setDataSource(it) }
+                } else {
+                    player.setDataSource(context, audio.toUri())
+                }
                 player.setOnPreparedListener { it.start() }
                 player.setOnCompletionListener { stop() }
                 player.prepareAsync()
