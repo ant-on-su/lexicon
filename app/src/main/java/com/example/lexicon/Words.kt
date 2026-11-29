@@ -58,7 +58,16 @@ data class WordUnit(
     /** Translation to term: one card per sense of a `card_per_sense` entry. */
     val senseCards: List<Card> = cards,
     val entries: List<Entry> = emptyList(),
-)
+) {
+    /** Each entry with its term-to-translation card. */
+    val words: List<Pair<Card, Entry>>
+        get() = cards.mapNotNull { card ->
+            entries.firstOrNull { "$id/${it.id}" == card.entry && it.term == card.term }?.let { card to it }
+        }
+}
+
+/** A word with mistakes: its entry and term-to-translation card, and the most mistakes on any of its cards. */
+class MistakenWord(val unit: WordUnit, val card: Card, val entry: Entry, val mistakes: Int)
 
 data class Language(
     val folder: String,
@@ -82,6 +91,20 @@ data class Language(
 
     /** The mistaken cards with at least [POORLY_LEARNED] mistakes, from all units: every race adds them until they're cleared. */
     fun poorlyLearned(mistakes: Map<String, Int>) = mistakenCards(mistakes).filter { mistakes.getValue(it.id) >= POORLY_LEARNED }
+
+    /** The words with a card in [mistakes], from all units and both directions, most mistakes first. */
+    fun mistakenWords(mistakes: Map<String, Int>): List<MistakenWord> {
+        val counts = mistakenCards(mistakes).groupBy { it.entry }.mapValues { (_, cards) -> cards.maxOf { mistakes.getValue(it.id) } }
+        return units.flatMap { unit ->
+            unit.words.mapNotNull { (card, entry) -> counts[card.entry]?.let { MistakenWord(unit, card, entry, it) } }
+        }.sortedByDescending { it.mistakes }
+    }
+
+    /** [mistakes] without those on any card of the [words]. */
+    fun clearWords(mistakes: Map<String, Int>, words: Collection<Card>): Map<String, Int> {
+        val entries = words.map { it.entry }.toSet()
+        return mistakes - mistakenCards(mistakes).filter { it.entry in entries }.map { it.id }.toSet()
+    }
 }
 
 private val brackets = Regex("\\([^)]*\\)")

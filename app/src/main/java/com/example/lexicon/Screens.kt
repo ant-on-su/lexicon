@@ -139,10 +139,7 @@ fun LanguageScreen(
     }
 }
 
-/**
- * Race! and "Correct mistakes" with the number of mistaken words, red while some are poorly learned (added to every race).
- * It shows the words while there are fewer than [MIN_CORRECTION_WORDS] and runs a correction from there.
- */
+/** The modes, and "Correct mistakes" with the number of mistaken words, red while some are poorly learned (added to every race). */
 @Composable
 fun ModeScreen(
     lang: Language,
@@ -156,8 +153,8 @@ fun ModeScreen(
     onCorrect: () -> Unit,
 ) {
     var showSettings by rememberSaveable { mutableStateOf(false) }
-    var showMistakes by rememberSaveable { mutableStateOf(false) }
-    val mistaken = remember(lang, mistakes) { lang.mistakenCards(mistakes) }
+    val count = remember(lang, mistakes) { lang.mistakenWords(mistakes).size }
+    val poor = remember(lang, mistakes) { lang.poorlyLearned(mistakes).size }
     Box(Modifier.fillMaxSize()) {
         CenterColumn {
             Title(lang.name)
@@ -165,15 +162,12 @@ fun ModeScreen(
             ChunkyButton("Check", color, onCheck)
             val hasUnits = lang.activeUnits(options).isNotEmpty()
             ChunkyButton("Race!", color, onRace, note = if (!hasUnits) "no units selected" else null, enabled = hasUnits)
-            val count = mistaken.size
-            val poor = mistaken.count { mistakes.getValue(it.id) >= POORLY_LEARNED }
             ChunkyButton(
                 if (count > 0) "Correct mistakes · $count" else "Correct mistakes",
                 if (count == 0) SoonGrey else if (poor > 0) MistakeRed else MistakePink,
-                { if (count >= MIN_CORRECTION_WORDS) onCorrect() else showMistakes = true },
+                onCorrect,
                 note = when {
                     count == 0 -> "none yet"
-                    count < MIN_CORRECTION_WORDS -> "see the words · runs from $MIN_CORRECTION_WORDS words"
                     poor > 0 -> "${words(poor)} added to every race"
                     else -> null
                 },
@@ -183,24 +177,9 @@ fun ModeScreen(
         SettingsButton { showSettings = true }
     }
     if (showSettings) LanguageSettings(lang, color, options, onOptions) { showSettings = false }
-    if (showMistakes) {
-        ChoiceDialog("Your mistakes", onDismiss = { showMistakes = false }) {
-            mistaken.forEach { card ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(card.term, Modifier.weight(1f), color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Black)
-                    Text(card.translation, Modifier.weight(1f), color = Ink, fontSize = 18.sp)
-                }
-            }
-            Text(
-                "A correction run starts from $MIN_CORRECTION_WORDS words.",
-                Modifier.padding(top = 8.dp),
-                color = Muted,
-            )
-        }
-    }
 }
 
-private fun words(n: Int) = if (n == 1) "1 word" else "$n words"
+fun words(n: Int) = if (n == 1) "1 word" else "$n words"
 
 /** [extra] poorly learned words are added to the race. */
 @Composable
@@ -508,36 +487,6 @@ fun ResultsScreen(color: Color, result: RaceResult, onAgain: () -> Unit, onMenu:
     }
 }
 
-/**
- * The end of a correction run: [cleared] words matched without a mistake are gone, [left] are still to correct.
- * When none are left, it's applauded.
- */
-@Composable
-fun CorrectedScreen(color: Color, mistakes: Int, cleared: Int, left: Int, onAgain: () -> Unit, onDone: () -> Unit) {
-    Box(Modifier.fillMaxSize()) {
-        CenterColumn {
-            if (left == 0) {
-                Applause()
-                Banner("🎉 All clear!", color)
-                Text("$cleared words corrected", color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            } else {
-                Text("Mistakes: $mistakes", color = Ink, fontSize = 32.sp, fontWeight = FontWeight.Black)
-                Text("$cleared cleared · $left to go", color = Muted, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                val canAgain = left >= MIN_CORRECTION_WORDS
-                ChunkyButton(
-                    "Again",
-                    color,
-                    onAgain,
-                    note = if (canAgain) null else "runs from $MIN_CORRECTION_WORDS words",
-                    enabled = canAgain,
-                )
-            }
-            ChunkyButton("Done", Color.White, onDone)
-        }
-        if (left == 0) Confetti(pieces = 260)
-    }
-}
-
 @Composable
 fun Applause() {
     val clap by rememberInfiniteTransition(label = "clap").animateFloat(
@@ -550,7 +499,7 @@ fun Applause() {
 }
 
 @Composable
-private fun Banner(text: String, color: Color) {
+fun Banner(text: String, color: Color) {
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 1f,
         targetValue = 1.12f,

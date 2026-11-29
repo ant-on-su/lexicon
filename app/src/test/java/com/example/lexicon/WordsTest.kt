@@ -157,6 +157,20 @@ class WordsTest {
     }
 
     @Test
+    fun mistakesAreGroupedPerWord() {
+        val lang = Language("latin", "Latina", "Nederlands", listOf(unit))
+        val mistakes = mapOf("test/urbs/senses" to 1, "test/urbs/1" to 3, "test/dux/0" to 2, "test/princeps/0" to 4, "test/gone/0" to 5)
+        // One word per entry, with its term-to-translation card and its highest count, most mistakes first.
+        val words = lang.mistakenWords(mistakes)
+        assertEquals(listOf("princeps", "urbs", "dux"), words.map { it.entry.id })
+        assertEquals(listOf("test/princeps/0", "test/urbs/senses", "test/dux/0"), words.map { it.card.id })
+        assertEquals(listOf(4, 3, 2), words.map { it.mistakes })
+        // Clearing a word clears its cards in both directions, and nothing else.
+        val cleared = lang.clearWords(mistakes, listOf(card("urbs")))
+        assertEquals(setOf("test/dux/0", "test/princeps/0", "test/gone/0"), cleared.keys)
+    }
+
+    @Test
     fun wordFolderAddsAndReplacesUnits() {
         fun yaml(id: String, term: String) =
             "meta: { id: $id, title: $id, language: de }\nentries:\n  - { id: x, term: $term, translation: [iets] }"
