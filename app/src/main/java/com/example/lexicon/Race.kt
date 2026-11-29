@@ -6,9 +6,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
 import kotlin.random.Random
 
-/** Fewer mistaken words than this are only shown, not raced. */
-const val MIN_CORRECTION_WORDS = 3
-
 /** Words mistaken this many times are added to every race until they're cleared. */
 const val POORLY_LEARNED = 3
 

@@ -93,19 +93,21 @@ fun CheckScreen(
         if (question == null) {
             Learned(check, unit, color, onAgain = { round++ }, next = lang.units.getOrNull(lang.units.indexOf(unit) + 1), onNext = pick, onDone)
         } else {
-            key(question) { Asking(check, question, lang, speech, onCue, onMiss) }
+            key(question) { Asking(check, question, lang, speech, onCue, onMiss, onFinish = { onCue(Cue.Record) }) }
         }
     }
 }
 
+/** The [question]'s term with its options, hints and grammar. [onFinish] runs once the last word is answered and left. */
 @Composable
-private fun ColumnScope.Asking(
+fun ColumnScope.Asking(
     check: Check,
     question: Question,
     lang: Language,
     speech: Speech,
     onCue: (Cue) -> Unit,
     onMiss: (Card) -> Unit,
+    onFinish: () -> Unit,
 ) {
     val entry = question.entry
     var showGrammar by remember { mutableStateOf(false) }
@@ -114,7 +116,7 @@ private fun ColumnScope.Asking(
         if (check.solved) {
             speech.stop()
             check.next()
-            if (check.finished) onCue(Cue.Record)
+            if (check.finished) onFinish()
         }
     }
     LaunchedEffect(check.solved) {
@@ -288,7 +290,7 @@ private fun ColumnScope.Learned(
 
 /** Words with their count, highest first. Nothing when there are none. */
 @Composable
-private fun Counts(title: String, counts: Map<Card, Int>) {
+fun Counts(title: String, counts: Map<Card, Int>) {
     if (counts.isEmpty()) return
     Column(
         Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(20.dp)).padding(16.dp),

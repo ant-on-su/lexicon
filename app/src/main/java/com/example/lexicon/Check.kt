@@ -18,24 +18,26 @@ class Question(val entry: Entry, val card: Card, val options: List<Card>)
 private val Card.multiSense get() = '\n' in translation
 
 /**
- * A check of one unit: every entry once, in random order, with [choices] translations to choose from.
- * One is right; the wrong ones are random cards of the unit that share no meaning with it or with each other,
- * and from the [others] (the other units) when the unit is too small.
+ * A check of [words] (entries with their term-to-translation card): each once, in random order, with [choices] translations
+ * to choose from. One is right; the wrong ones are random cards of the [pool] that share no meaning with it or with each other,
+ * and from the [others] when the pool is too small.
  * A card with several senses shows them all, so it gets at most [MULTI_SENSE_CHOICES] options. Cards with several senses
  * are its preferred wrong ones and avoided for the others, so the shape of an option gives nothing away.
  * With [repeatMistakes], a word answered with a mistake comes back at the end, until it's answered without one.
  */
 class Check(
-    unit: WordUnit,
+    words: List<Pair<Card, Entry>>,
+    private val pool: List<Card>,
     private val others: List<Card>,
     private val choices: Int,
     private val repeatMistakes: Boolean,
     private val random: Random = Random.Default,
 ) {
-    private val pool = unit.cards
-    private val queue = unit.cards.mapNotNull { card ->
-        unit.entries.firstOrNull { "${unit.id}/${it.id}" == card.entry && it.term == card.term }?.let { card to it }
-    }.shuffled(random).toMutableList()
+    /** A check of one unit, with the [others] from the other units. */
+    constructor(unit: WordUnit, others: List<Card>, choices: Int, repeatMistakes: Boolean, random: Random = Random.Default) :
+        this(unit.words, unit.cards, others, choices, repeatMistakes, random)
+
+    private val queue = words.shuffled(random).toMutableList()
 
     /** Words to answer, with the repeats added so far. */
     var total by mutableIntStateOf(queue.size)

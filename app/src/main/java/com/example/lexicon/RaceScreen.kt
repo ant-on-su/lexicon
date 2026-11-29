@@ -55,21 +55,20 @@ private enum class Look { Idle, Selected, Good, Bad }
 private const val FEEDBACK_MS = 450L
 
 /**
- * Runs the race made by [newRace]. A [timed] race counts down 3-2-1 first, and its clock runs until the last retry is matched.
+ * Runs the race made by [newRace]. It counts down 3-2-1 first, and its clock runs until the last retry is matched.
  * Reports the left card of each mistake as it happens, then the race with total time, time per round and time on retries.
  */
 @Composable
 fun RaceScreen(
     color: Color,
     options: RaceOptions,
-    timed: Boolean,
     newRace: () -> Race,
     onCue: (Cue) -> Unit,
     onMiss: (Card) -> Unit,
     onFinish: (race: Race, totalMs: Long, roundsMs: List<Long>, retryMs: Long) -> Unit,
 ) {
     val race = remember { newRace() }
-    var countdown by remember { mutableIntStateOf(if (timed) 3 else 0) }
+    var countdown by remember { mutableIntStateOf(3) }
     var elapsed by remember { mutableLongStateOf(0L) }
     val splits = remember { mutableListOf<Long>() }
     var selectedLeft by remember { mutableStateOf<String?>(null) }
@@ -80,7 +79,6 @@ fun RaceScreen(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     LaunchedEffect(Unit) {
-        if (!timed) return@LaunchedEffect
         while (countdown > 0) {
             onCue(Cue.Countdown)
             delay(1000)
@@ -90,7 +88,7 @@ fun RaceScreen(
     }
     // The clock only ticks while the app is in the foreground.
     LaunchedEffect(countdown == 0) {
-        if (!timed || countdown > 0) return@LaunchedEffect
+        if (countdown > 0) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             var last = withFrameMillis { it }
             while (true) {
@@ -159,11 +157,7 @@ fun RaceScreen(
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (timed) {
-                Text(formatTime(elapsed), color = Ink, fontSize = 32.sp, fontWeight = FontWeight.Black)
-            } else {
-                Text("Correcting", color = Ink, fontSize = 26.sp, fontWeight = FontWeight.Black)
-            }
+            Text(formatTime(elapsed), color = Ink, fontSize = 32.sp, fontWeight = FontWeight.Black)
             Spacer(Modifier.weight(1f))
             Text("${race.matched}/${race.total}", color = Muted, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text("  ✕ ${race.mistakes}", color = BadRed, fontSize = 20.sp, fontWeight = FontWeight.Black)

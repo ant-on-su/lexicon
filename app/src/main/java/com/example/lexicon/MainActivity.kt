@@ -64,8 +64,8 @@ private sealed interface Screen {
     data class Start(val lang: Language) : Screen
     data class Racing(val lang: Language, val options: RaceOptions) : Screen
     data class Results(val lang: Language, val options: RaceOptions, val result: RaceResult) : Screen
-    data class Correcting(val lang: Language, val options: RaceOptions) : Screen
-    data class Corrected(val lang: Language, val options: RaceOptions, val mistakes: Int, val cleared: Int, val left: Int) : Screen
+    data class Mistakes(val lang: Language) : Screen
+    data class TestingMistakes(val lang: Language) : Screen
 }
 
 @Composable
@@ -89,8 +89,8 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
             is Screen.Start -> Screen.Modes(s.lang)
             is Screen.Racing -> Screen.Start(s.lang)
             is Screen.Results -> Screen.Start(s.lang)
-            is Screen.Correcting -> Screen.Modes(s.lang)
-            is Screen.Corrected -> Screen.Modes(s.lang)
+            is Screen.Mistakes -> Screen.Modes(s.lang)
+            is Screen.TestingMistakes -> Screen.Mistakes(s.lang)
         }
     }
 
@@ -133,7 +133,7 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                     },
                     onCheck = { screen = Screen.Checking(s.lang) },
                     onRace = { screen = Screen.Start(s.lang) },
-                    onCorrect = { screen = Screen.Correcting(s.lang, options) },
+                    onCorrect = { screen = Screen.Mistakes(s.lang) },
                 )
             }
             is Screen.Learning -> LearnScreen(
@@ -171,7 +171,6 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
             is Screen.Racing -> RaceScreen(
                 colorOf(s.lang),
                 s.options,
-                timed = true,
                 newRace = {
                     val extra = s.lang.poorlyLearned(prefs.mistakes(s.lang.folder))
                     Race(s.lang.cards(s.options), s.options.pairs, s.options.pairs * s.options.rounds, extra = extra)
@@ -206,34 +205,42 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                 onAgain = { screen = Screen.Racing(s.lang, s.options) },
                 onMenu = { screen = Screen.Languages },
             )
-            is Screen.Correcting -> {
-                val mistakes = remember(s) { prefs.mistakes(s.lang.folder) }
-                val pool = remember(s) { s.lang.mistakenCards(mistakes) }
-                RaceScreen(
-                    colorOf(s.lang),
-                    s.options,
-                    timed = false,
-                    newRace = { Race(pool, minOf(s.options.pairs, pool.size), pool.size, priority = mistakes) },
-                    onCue = { feedback.play(it, feedbackOptions) },
-                    onMiss = { prefs.addMistake(s.lang.folder, it.id) },
-                ) { race, _, _, _ ->
-                    // Words matched without a mistake are corrected; the mistaken ones stay, with their counts raised.
-                    val cleared = (race.solved - race.missed).map { it.id }.toSet()
-                    val now = prefs.mistakes(s.lang.folder) - cleared
-                    prefs.saveMistakes(s.lang.folder, now)
-                    val left = s.lang.mistakenCards(now).size
-                    feedback.play(if (left == 0) Cue.Record else Cue.Finish, feedbackOptions)
-                    screen = Screen.Corrected(s.lang, s.options, race.mistakes, cleared.size, left)
-                }
-            }
-            is Screen.Corrected -> CorrectedScreen(
+            is Screen.Mistakes -> MistakesScreen(
+                lang = s.lang,
                 color = colorOf(s.lang),
-                mistakes = s.mistakes,
-                cleared = s.cleared,
-                left = s.left,
-                onAgain = { screen = Screen.Correcting(s.lang, s.options) },
-                onDone = { screen = Screen.Modes(s.lang) },
+                speech = speech,
+                mistaken = remember(s) { s.lang.mistakenWords(prefs.mistakes(s.lang.folder)) },
+                onTest = { screen = Screen.TestingMistakes(s.lang) },
             )
+            is Screen.TestingMistakes -> {
+                val options = remember(s.lang) { prefs.options(s.lang.folder) }
+                MistakesCheckScreen(
+                    lang = s.lang,
+                    color = colorOf(s.lang),
+                    speech = speech,
+                    newCheck = {
+                        // Wrong options come from the other mistaken words first, then from the whole language.
+                        val words = s.lang.mistakenWords(prefs.mistakes(s.lang.folder))
+                        val cards = words.map { it.card }
+                        val others = s.lang.units.flatMap { it.cards } - cards.toSet()
+                        Check(words.map { it.card to it.entry }, cards, others, options.choices, options.checkRepeat)
+                    },
+                    onCue = { feedback.play(it, feedbackOptions) },
+                    // A mistake raises the word's count, as in a race.
+                    onMiss = { prefs.addMistake(s.lang.folder, it.id) },
+                    onFinish = { cleared ->
+                        val now = s.lang.clearWords(prefs.mistakes(s.lang.folder), cleared)
+                        prefs.saveMistakes(s.lang.folder, now)
+                        val left = s.lang.mistakenWords(now).size
+                        feedback.play(if (left == 0) Cue.Record else Cue.Finish, feedbackOptions)
+                        left
+                    },
+                    onDone = {
+                        val left = s.lang.mistakenWords(prefs.mistakes(s.lang.folder)).isNotEmpty()
+                        screen = if (left) Screen.Mistakes(s.lang) else Screen.Modes(s.lang)
+                    },
+                )
+            }
         }
     }
 }

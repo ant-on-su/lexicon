@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -136,41 +137,49 @@ private fun Words(
             ?: pages.indexOfFirst { it.unit.id == unit }.coerceAtLeast(0)
     }
     val pager = rememberPagerState(first) { pages.size }
-    val scope = rememberCoroutineScope()
     val page = pages[pager.currentPage]
 
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.collect {
-            speech.stop()
             onPlace(pages[it].unit.id, pages[it].entry.id)
         }
     }
 
     UnitDrawer(lang, color, page.unit, onPick = { i -> pager.scrollToPage(unitStarts[i]) }) {
-        HorizontalPager(
-            pager,
-            Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            pageSpacing = 12.dp,
-        ) { i ->
-            WordCard(pages[i].entry, lang, color, speech)
-        }
-        Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
-            StepButton("‹ Previous", Color.White, pager.currentPage > 0, Modifier.weight(1f)) { go(pager.targetPage - 1) }
-            Text(
-                "${page.index + 1} / ${page.unit.entries.size}",
-                Modifier.width(88.dp),
-                color = Muted,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-            )
-            StepButton("Next ›", color, pager.currentPage < pages.lastIndex, Modifier.weight(1f)) { go(pager.targetPage + 1) }
-        }
+        WordPager(pager, { pages[it].entry }, lang, color, speech, "${page.index + 1} / ${page.unit.entries.size}")
+    }
+}
+
+/** The word cards of [pager], one [entry] per page, with Previous and Next around the [counter]. Speech stops at each page. */
+@Composable
+fun ColumnScope.WordPager(pager: PagerState, entry: (Int) -> Entry, lang: Language, color: Color, speech: Speech, counter: String) {
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(pager) {
+        snapshotFlow { pager.settledPage }.collect { speech.stop() }
+    }
+    HorizontalPager(
+        pager,
+        Modifier.weight(1f).fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 20.dp),
+        pageSpacing = 12.dp,
+    ) { i ->
+        WordCard(entry(i), lang, color, speech)
+    }
+    Row(
+        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val go = { to: Int -> scope.launch { pager.animateScrollToPage(to) }; Unit }
+        StepButton("‹ Previous", Color.White, pager.currentPage > 0, Modifier.weight(1f)) { go(pager.targetPage - 1) }
+        Text(
+            counter,
+            Modifier.width(88.dp),
+            color = Muted,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+        )
+        StepButton("Next ›", color, pager.currentPage < pager.pageCount - 1, Modifier.weight(1f)) { go(pager.targetPage + 1) }
     }
 }
 
