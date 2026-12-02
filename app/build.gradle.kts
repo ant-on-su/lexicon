@@ -39,7 +39,7 @@ android {
         applicationId = appId
         minSdk = 34
         targetSdk = 37
-        versionCode = 5
+        versionCode = 6
         versionName = gitTagVersion.get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
