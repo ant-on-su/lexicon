@@ -151,6 +151,10 @@ fun ModeScreen(
     onCheck: () -> Unit,
     onRace: () -> Unit,
     onCorrect: () -> Unit,
+    /** The leaderboard, null when it is switched off. */
+    onLeaderboard: (() -> Unit)?,
+    profile: Profile?,
+    onProfile: () -> Unit,
 ) {
     var showSettings by rememberSaveable { mutableStateOf(false) }
     val count = remember(lang, mistakes) { lang.mistakenWords(mistakes).size }
@@ -173,7 +177,9 @@ fun ModeScreen(
                 },
                 enabled = count > 0,
             )
+            if (onLeaderboard != null) ChunkyButton("🏆 Leaderboard", color, onLeaderboard)
         }
+        if (profile != null) ProfileChip(profile, onProfile)
         SettingsButton { showSettings = true }
     }
     if (showSettings) LanguageSettings(lang, color, options, onOptions) { showSettings = false }
@@ -181,9 +187,21 @@ fun ModeScreen(
 
 fun words(n: Int) = if (n == 1) "1 word" else "$n words"
 
-/** [extra] poorly learned words are added to the race. */
+/**
+ * [extra] poorly learned words are added to the race. [words] is about how many distinct words it will have;
+ * [onRanked] switches ranking, and is null when the leaderboard is off.
+ */
 @Composable
-fun StartScreen(lang: Language, color: Color, options: RaceOptions, bestMs: Long?, extra: Int, onStart: () -> Unit) {
+fun StartScreen(
+    lang: Language,
+    color: Color,
+    options: RaceOptions,
+    bestMs: Long?,
+    extra: Int,
+    words: Int,
+    onRanked: ((Boolean) -> Unit)?,
+    onStart: () -> Unit,
+) {
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier.align(Alignment.Center).padding(24.dp),
@@ -198,6 +216,18 @@ fun StartScreen(lang: Language, color: Color, options: RaceOptions, bestMs: Long
             Text("$from → $to · ${options.pairs} pairs · ${options.rounds} rounds", color = Muted, textAlign = TextAlign.Center)
             if (extra > 0) Text("+ ${words(extra)} to correct", color = Muted, textAlign = TextAlign.Center)
             if (bestMs != null) Text("Best: ${formatTime(bestMs)}", color = Ink, fontWeight = FontWeight.Bold)
+            if (onRanked != null) {
+                Row(
+                    Modifier.toggleable(options.ranked, onValueChange = onRanked).padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("🏆 Ranked race", Modifier.padding(end = 12.dp), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Black)
+                    Switch(options.ranked, onCheckedChange = null)
+                }
+                if (options.ranked && words < Scoring.MIN_WORDS) {
+                    Text("Play at least ${Scoring.MIN_WORDS} words to be ranked", color = Muted, textAlign = TextAlign.Center)
+                }
+            }
         }
     }
 }
@@ -459,11 +489,35 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ResultsScreen(color: Color, result: RaceResult, onAgain: () -> Unit, onMenu: () -> Unit) {
+fun ResultsScreen(
+    color: Color,
+    result: RaceResult,
+    ranking: Ranked?,
+    onLeaderboard: () -> Unit,
+    onAgain: () -> Unit,
+    onMenu: () -> Unit,
+) {
+    val stats = result.stats
     Box(Modifier.fillMaxSize()) {
         CenterColumn {
-            if (result.newBest) Banner("🏆 New best!", color)
+            when {
+                ranking != null && result.personalBest -> Banner("⭐ New personal best!", color)
+                result.newBest -> Banner("🏆 New best!", color)
+            }
             Text(formatTime(result.totalMs), color = Ink, fontSize = 64.sp, fontWeight = FontWeight.Black)
+            if (ranking != null) {
+                if (stats.eligible) {
+                    val rank = when {
+                        ranking.uploading -> "Uploading…"
+                        ranking.rank != null -> "Rank #${ranking.rank}"
+                        ranking.noProfile -> "Make a profile to be ranked"
+                        else -> "Rank shows when online"
+                    }
+                    Text("Score ${stats.score} · $rank", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+                } else {
+                    Text("Play at least ${Scoring.MIN_WORDS} words to be ranked", color = Muted, textAlign = TextAlign.Center)
+                }
+            }
             Text("Mistakes: ${result.mistakes}", color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -482,8 +536,9 @@ fun ResultsScreen(color: Color, result: RaceResult, onAgain: () -> Unit, onMenu:
             Text("Best: ${formatTime(result.bestMs)}", color = Muted, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             ChunkyButton("Again", color, onAgain)
             ChunkyButton("Menu", Color.White, onMenu)
+            if (ranking != null) TextButton(onLeaderboard) { Text("🏆 Leaderboard", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Black) }
         }
-        Confetti(pieces = if (result.newBest) 220 else 110)
+        Confetti(pieces = if (result.newBest || result.personalBest && ranking != null) 220 else 110)
     }
 }
 

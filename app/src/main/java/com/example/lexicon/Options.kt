@@ -20,7 +20,12 @@ data class RaceOptions(
     val choices: Int = 4,
     val checkMistakes: Boolean = true,
     val checkRepeat: Boolean = false,
+    /** Race: upload the result to the leaderboard (when it is available and the race has enough words). */
+    val ranked: Boolean = true,
 )
+
+/** The player on the leaderboard: a nickname and an emoji avatar. */
+data class Profile(val name: String, val avatar: String)
 
 /** Sound and vibration, shared by all languages. A cue's sound is a [Tone] name, a phone sound's URI, or "" for none. */
 data class FeedbackOptions(
@@ -49,6 +54,7 @@ class Prefs(context: Context) {
         choices = prefs.getInt("$lang.choices", 4).coerceIn(ChoicesRange),
         checkMistakes = prefs.getBoolean("$lang.checkMistakes", true),
         checkRepeat = prefs.getBoolean("$lang.checkRepeat", false),
+        ranked = prefs.getBoolean("$lang.ranked", true),
     )
 
     fun saveOptions(lang: String, options: RaceOptions) = prefs.edit {
@@ -61,6 +67,7 @@ class Prefs(context: Context) {
         putInt("$lang.choices", options.choices)
         putBoolean("$lang.checkMistakes", options.checkMistakes)
         putBoolean("$lang.checkRepeat", options.checkRepeat)
+        putBoolean("$lang.ranked", options.ranked)
     }
 
     fun feedback() = FeedbackOptions(
@@ -113,6 +120,32 @@ class Prefs(context: Context) {
     fun saveMistakes(lang: String, mistakes: Map<String, Int>) = prefs.edit {
         putStringSet("$lang.mistakes", mistakes.map { (id, count) -> "$count\t$id" }.toSet())
     }
+
+    /** The leaderboard profile, null until the player makes one. */
+    var profile: Profile?
+        get() {
+            val name = prefs.getString("profile.name", null) ?: return null
+            return Profile(name, prefs.getString("profile.avatar", null) ?: "🙂")
+        }
+        set(value) = prefs.edit {
+            putString("profile.name", value?.name)
+            putString("profile.avatar", value?.avatar)
+        }
+
+    /** The languages whose leaderboard has an entry of this player, so a new nickname or a deletion reaches them all. */
+    var boards: Set<String>
+        get() = prefs.getStringSet("boards", null).orEmpty().toSet()
+        set(value) = prefs.edit { putStringSet("boards", value) }
+
+    /** Ranked races before this time (epoch ms) belong to a deleted profile and are not uploaded again. */
+    var rankedSince: Long
+        get() = prefs.getLong("rankedSince", 0L)
+        set(value) = prefs.edit { putLong("rankedSince", value) }
+
+    /** The player's last known rank on a leaderboard, shown while offline. */
+    fun lastRank(lang: String): Int? = prefs.getInt("$lang.rank", 0).takeIf { it > 0 }
+
+    fun saveLastRank(lang: String, rank: Int?) = prefs.edit { putInt("$lang.rank", rank ?: 0) }
 
     fun addMistake(lang: String, id: String) {
         val mistakes = mistakes(lang)

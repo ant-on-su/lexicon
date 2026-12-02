@@ -28,6 +28,8 @@ After making changes, build and run lint and unit tests before calling a task do
 - `Check.kt`: pure Check logic (`Check`, `Question`): one unit's words in random order, options, hints, mistakes. `CheckScreen.kt`: its UI (`Asking`) and end-of-unit stats.
 - `MistakesScreen.kt`: Correct mistakes: the mistaken words (`Language.mistakenWords`) as a grid of cards, Learn's pager over them, and the "Test me" check with its outcome.
 - `Feedback.kt`: sound and vibration per `Cue` (countdown, go, correct, mistake, finish, new best). Built-in `Tone`s are synthesized in code (no audio files) and played from static `AudioTrack`s; phone sounds via `RingtoneManager`.
+- `Score.kt`: the ranked score (`Scoring`: every constant and the formula `VERSION`), `RaceStats` (a race's numbers, as a map for Firestore and the history file) and `raceStats()`.
+- `Ranking.kt`: the leaderboard (`Ranking`: Firebase anonymous sign-in + Firestore `boards/<language folder>/entries/<uid>`, off without `google-services.json`), and `History` (every race's `RaceStats` in `races.jsonl` in the app's files). `LeaderboardScreen.kt`: leaderboard, `ProfileSheet`, `StatsScreen`, `RaceDetails`.
 - `MainActivity.kt`: screen navigation as a `Screen` sealed interface in `remember` state, plus `BackHandler`. No nav library, no ViewModel.
 - `Screens.kt`: Language (+ general settings sheet: word folder), Mode (+ language settings sheet: Units, then a section per mode), Start, Results. `RaceScreen.kt`: countdown, timer, board UI.
 - `Components.kt`: `Chunky` / `ChunkyButton` (press-down button), `FitText` (auto-size text), `Confetti`, `Dissolve` (particles), `shakeOffset`, `formatTime`.
@@ -36,8 +38,8 @@ After making changes, build and run lint and unit tests before calling a task do
 
 ## Word data
 
-- The real word lists live in the user's word folder (SAF tree, persisted permission), with a `<language>/words/*.yaml` layout; a new folder is a new language. The repo keeps a copy in `Resources/` (not bundled). The folder is read at every start, and unusable files are listed in the general settings.
-- `app/demo/<language>/words/demo.yaml` (10 random words each with their phrases, copied from `Resources/`) is bundled as assets (`assets.directories.add("demo")` in `app/build.gradle.kts`), with the Latin and Greek mp3s copied to `app/demo/<language>/audio/<demo unit id>/` (`assetAudio`, played via `ASSET_URI`). It's used only while no folder is set or the folder has no usable words.
+- The real word lists live in the user's word folder (SAF tree, persisted permission), with a `<language>/words/*.yaml` layout; a new folder is a new language. The repo keeps a copy in `Resources_internal` (not bundled). The folder is read at every start, and unusable files are listed in the general settings.
+- `app/demo/<language>/words/demo.yaml` (10 random words each with their phrases, copied from `Resources_internal`) is bundled as assets (`assets.directories.add("demo")` in `app/build.gradle.kts`), with the Latin and Greek mp3s copied to `app/demo/<language>/audio/<demo unit id>/` (`assetAudio`, played via `ASSET_URI`). It's used only while no folder is set or the folder has no usable words.
 - Fields: `meta.{id,title,language,translation_language}`, `entries[].{id,term,speak,ipa,audio,translation[],forms{plural,genitive,perfect,gender},translation_forms{plural},card_per_sense,examples[].{text,translation,speak,ipa,audio,source}}`. `form_of` and `tags` are ignored; `ipa` is only for the audio script.
 - Audio: `<language>/audio/<unit id>/<entry id>.mp3` and `<entry id>_1.mp3`, … for examples, or the `audio:` path inside `audio/`. Made by `tools/make_audio.py` (Google Cloud TTS, see `tools/README.md`); Latin is spoken only from `speak` respellings (Italian voice). Greek is made only by `tools/make_audio_elevenlabs.py` (ElevenLabs `eleven_v4`, `ELEVENLABS_API_KEY`) from `ipa`: reconstructed Attic, sent between slashes; it replaces files from `make_audio.py` (shared `spoken.json` manifest).
 
@@ -51,6 +53,15 @@ After making changes, build and run lint and unit tests before calling a task do
 - Mistakes are counted per card id and per language over all races (`Prefs.mistakes`, from all units, saved at each miss). "Correct mistakes" (below Race!) shows the number of mistaken words (entries; a word's count is the highest of its cards): pink, or red while some are poorly learned. It opens a screen with the words as cards, most mistakes first; tapping one opens Learn's word card with Previous/Next over the mistaken words only, and back returns to the list. "Test me" runs a Check over them (options from the other mistaken words first, Check's settings, mistakes always counted); at the end, words answered without a mistake or an option-removing hint are cleared (all cards of the entry), clearing all is applauded, and Again tests those left.
 - Poorly learned words (3+ mistakes, `POORLY_LEARNED`, from any unit) are added to every race on top of pairs × rounds, spread over it at random; the last round is then shorter. Matched without a mistake, they're cleared. Mistakes never block a race.
 - Learn, Check and Race! exist. Learn and Check show all units, whatever the unit selection.
+
+## Leaderboard rules (agreed with the user)
+
+- Firebase Spark plan only: anonymous auth + Firestore, no Cloud Functions, Storage or Google sign-in. No Google Services plugin: `app/build.gradle.kts` reads `app/google-services.json` (git-ignored) into `BuildConfig.FIREBASE_*`; empty means the leaderboard is off. Server rules are in `firestore.rules`. Firebase BOM must stay readable by the project's Kotlin (35.x needs Kotlin 2.4).
+- Ranked race: a per-language "Ranked race" switch on Start (`RaceOptions.ranked`, default on). Ranked only with at least `Scoring.MIN_WORDS` (18) distinct cards.
+- Score: `cards` = first-time matches (retries left out, so a mistake only costs time), N = distinct cards, L = average 1-based unit position of those cards, time cut to tenths as shown. Every result stores its formula version.
+- One entry per player and language: their best ranked race. The app uploads the best local ranked race (current formula, since `Prefs.rankedSince`) whenever it beats the entry online, after a ranked race and when the leaderboard opens, so offline races catch up later.
+- Profile (nickname 2–16, one emoji) lives in `Prefs.profile`, copied into each entry; `Prefs.boards` lists the languages with an entry, for renames and deletion. Deleting removes the entries and the anonymous account, keeps the local history and sets `rankedSince`.
+- Leaderboard: top 20, own row highlighted (below the top when outside it, last known rank offline); only the own row opens the race details.
 
 ## Check rules (agreed with the user)
 

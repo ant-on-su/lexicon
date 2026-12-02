@@ -17,7 +17,13 @@ data class RaceResult(
     val retryMs: Long,
     val bestMs: Long,
     val newBest: Boolean,
+    val stats: RaceStats,
+    /** The best score of a ranked race so far in this language. */
+    val personalBest: Boolean = false,
 )
+
+/** A ranked race's place on the leaderboard, as the results screen shows it. */
+data class Ranked(val uploading: Boolean = false, val rank: Int? = null, val noProfile: Boolean = false)
 
 /**
  * The board of a race. It is one continuous board: when half of the pairs are matched,

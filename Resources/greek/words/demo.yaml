@@ -1,0 +1,139 @@
+meta:
+  id: gr-demo
+  title: Demo
+  language: el
+  translation_language: nl
+
+entries:
+  - id: deinos
+    term: δεινός, δεινή, δεινόν
+    speak: deinós, deinè, deinón
+    ipa: deːˈnos, deːˈnɛː, deːˈnon
+    translation:
+      - verschrikkelijk, geducht
+    examples:
+      - text: τὸ θηρίον δεινόν ἐστιν.
+        translation: Het beest is verschrikkelijk.
+        speak: to thèríon deinón estin.
+        ipa: ˈto tʰɛːˈrion deːˈnon estin.
+        source: generated
+
+  - id: ego
+    term: ἐγώ
+    speak: egóó
+    ipa: eˈɡɔː
+    translation:
+      - ik (pers. vnw.)
+    examples:
+      - text: ἐγὼ ἐνθάδε μένω.
+        translation: Ik blijf hier.
+        speak: egóó enthádè ménoo.
+        ipa: eˈɡɔː enˈtʰade ˈmenɔː.
+        source: generated
+
+  - id: apothnesko
+    term: ἀποθνήσκω, aor. ἀπέθανον
+    speak: apothnèskoo
+    ipa: apoˈtʰnɛːskɔː
+    translation:
+      - sterven
+    examples:
+      - text: πολλοὶ ἐν τῷ πολέμῳ ἀποθνήσκουσιν.
+        translation: Velen sterven in de oorlog.
+        speak: polloí en too polémoo apothnèskoesin.
+        ipa: polˈloi̯ en ˈtɔː poˈlemɔː apoˈtʰnɛːskuːsin.
+        source: generated
+
+  - id: bios
+    term: βίος, ὁ
+    speak: bios
+    ipa: ˈbios
+    translation:
+      - leven
+    examples:
+      - text: ὁ βίος τοῦ δούλου χαλεπός ἐστιν.
+        translation: Het leven van de slaaf is zwaar.
+        speak: ho bios toe doeloe chalepós estin.
+        ipa: ho ˈbios ˈtuː ˈduːluː kʰaleˈpos estin.
+        source: generated
+
+  - id: omologeo
+    term: ὁμολογέω + dat.
+    speak: homologéoo
+    ipa: homoloˈɡeɔː
+    translation:
+      - instemmen met, akkoord gaan met
+    examples:
+      - text: τῷ φίλῳ ὁμολογῶ.
+        translation: Ik ben het eens met mijn vriend.
+        speak: too philoo homologóó.
+        ipa: ˈtɔː ˈpʰilɔː homoloˈɡɔː.
+        source: generated
+
+  - id: athlios
+    term: ἄθλιος
+    speak: athlios
+    ipa: ˈatʰlios
+    translation:
+      - ongelukkig
+    examples:
+      - text: ὁ ἄθλιος δοῦλος δακρύει.
+        translation: De ongelukkige slaaf huilt.
+        speak: ho athlios doelos dakrúei.
+        ipa: ho ˈatʰlios ˈduːlos daˈkryːeː.
+        source: generated
+
+  - id: aner
+    term: ἀνήρ, ὁ
+    speak: anèr
+    ipa: aˈnɛːr
+    forms: { genitive: ἀνδρός }
+    translation:
+      - man
+    examples:
+      - text: ὁ ἀνὴρ ἀνδρεῖός ἐστιν.
+        translation: De man is dapper.
+        speak: ho anèr andréíos estin.
+        ipa: ho aˈnɛːr anˈdreːˌos estin.
+        source: generated
+
+  - id: polemeo
+    term: πολεμέω
+    speak: poleméoo
+    ipa: poleˈmeɔː
+    translation:
+      - oorlog voeren
+    examples:
+      - text: οἱ Ἀχαιοὶ τοῖς Τρωσὶ πολεμοῦσιν.
+        translation: De Grieken voeren oorlog tegen de Trojanen.
+        speak: hoi Achaioí tois Troosí polemóésin.
+        ipa: hoi̯ akʰai̯ˈoi̯ ˈtoi̯s trɔːˈsi poleˈmuːsin.
+        source: generated
+
+  - id: doule
+    term: δούλη, ἡ
+    speak: doelè
+    ipa: ˈduːlɛː
+    translation:
+      - slavin
+    examples:
+      - text: ἡ δούλη τὸ δεῖπνον φέρει.
+        translation: De slavin brengt de maaltijd.
+        speak: hè doelè to deipnon phérei.
+        ipa: hɛː ˈduːlɛː ˈto ˈdeːpnon ˈpʰereː.
+        source: generated
+
+  - id: e
+    term: ἤ
+    speak: è
+    ipa: ˈɛː
+    translation:
+      - of
+      - dan (na comparatius)
+    card_per_sense: true
+    examples:
+      - text: ὁ ἀδελφὸς μείζων ἐστὶν ἢ ἐγώ.
+        translation: Mijn broer is groter dan ik.
+        speak: ho adelphós méídzoon estin è egóó.
+        ipa: ho adelˈpʰos ˈmeːzdɔːn esˈtin ˈɛː eˈɡɔː.
+        source: generated

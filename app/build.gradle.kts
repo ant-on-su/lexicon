@@ -9,6 +9,25 @@ val gitTagVersion = providers.exec {
     isIgnoreExitValue = true
 }.standardOutput.asText.map { it.trim().removePrefix("v").ifEmpty { "0.0" } }
 
+val appId = "io.github.ant_on_su.lexicon"
+
+// The leaderboard's Firebase project, read from app/google-services.json (git-ignored) without the Google Services plugin.
+// Without the file the values are empty, and the app runs with the leaderboard switched off.
+val firebaseConfig: Map<String, String> = providers.fileContents(layout.projectDirectory.file("google-services.json")).asText
+    .map { text ->
+        val json = groovy.json.JsonSlurper().parseText(text) as Map<*, *>
+        val client = (json["client"] as List<*>).map { it as Map<*, *> }.first {
+            ((it["client_info"] as Map<*, *>)["android_client_info"] as Map<*, *>)["package_name"] == appId
+        }
+        mapOf(
+            "FIREBASE_PROJECT_ID" to (json["project_info"] as Map<*, *>)["project_id"].toString(),
+            "FIREBASE_APP_ID" to (client["client_info"] as Map<*, *>)["mobilesdk_app_id"].toString(),
+            "FIREBASE_API_KEY" to ((client["api_key"] as List<*>).first() as Map<*, *>)["current_key"].toString(),
+        )
+    }
+    .orElse(emptyMap())
+    .get()
+
 android {
     namespace = "com.example.lexicon"
     compileSdk {
@@ -17,13 +36,17 @@ android {
 
     defaultConfig {
         // Hyphens aren't allowed in application IDs, hence ant_on_su.
-        applicationId = "io.github.ant_on_su.lexicon"
+        applicationId = appId
         minSdk = 34
         targetSdk = 37
-        versionCode = 5
+        versionCode = 6
         versionName = gitTagVersion.get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        listOf("FIREBASE_PROJECT_ID", "FIREBASE_APP_ID", "FIREBASE_API_KEY").forEach { key ->
+            buildConfigField("String", key, "\"${firebaseConfig[key].orEmpty()}\"")
+        }
     }
 
     buildTypes {
@@ -39,6 +62,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     // Demo word lists (one folder per language) are bundled as assets, until the user picks a word folder.
     sourceSets.getByName("main").assets.directories.add("demo")
@@ -54,6 +78,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.snakeyaml.engine)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

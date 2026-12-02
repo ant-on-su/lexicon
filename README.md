@@ -58,7 +58,18 @@ Each entry has a stable `id`, the `term` in the language you are learning, and a
 ## How to add word lists
 
 Just put all the words yaml files in some folder on your phone, adhering to the folders structure mentioned above (`/lang/words/yaml`). Set this folder as the "Word folder" in the app main settings. The app will read this folder with all the changes and additions on restart.<br>
-You can download the latest ready word yamls from the [Resources](Resources) folder in this repo. Otherwise you can set up a GDrive folder, synchronised with a local folder on your phone.
+You can download the latest ready word yamls from the [Resources](Resources_internal) folder in this repo. Otherwise you can set up a GDrive folder, synchronised with a local folder on your phone.
+
+## Leaderboard and your data
+
+A race can be played as a **ranked race**: its score (speed, weighted for the number of words and how far the units are in the book) goes to a leaderboard per language. Racing never needs the leaderboard, and the app works fully offline.
+
+- You sign in anonymously in the background: no account, no e-mail, no password.
+- What is stored online, in Google Cloud Firestore (Firebase), is only your nickname, your emoji avatar and the numbers of your best ranked race per language: date, units, direction, pairs and rounds, times, cards, words, level, mistakes, accuracy, score, formula version and app version.
+- Every race's numbers are also kept on your phone, for "My stats".
+- "Delete my profile" (tap your avatar on the mode screen) removes your nickname, avatar and all your scores from the leaderboards. The race history on your phone stays.
+
+Builds without `app/google-services.json` (see `firestore.rules` for the server rules) run with the leaderboard switched off.
 
 ## Roadmap
 

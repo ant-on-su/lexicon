@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -23,6 +25,7 @@ import com.example.lexicon.ui.theme.Cream
 import com.example.lexicon.ui.theme.LexiconTheme
 import com.example.lexicon.ui.theme.Pastels
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
@@ -37,12 +40,14 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.light(transparent, transparent),
         )
         val prefs = Prefs(this)
+        val ranking = Ranking(applicationContext)
+        val history = History(this)
         feedback = Feedback(this)
         speech = Speech(this)
         setContent {
             LexiconTheme {
                 Box {
-                    LexiconApp(prefs, feedback, speech)
+                    LexiconApp(prefs, feedback, speech, ranking, history)
                     Splash()
                 }
             }
@@ -66,10 +71,12 @@ private sealed interface Screen {
     data class Results(val lang: Language, val options: RaceOptions, val result: RaceResult) : Screen
     data class Mistakes(val lang: Language) : Screen
     data class TestingMistakes(val lang: Language) : Screen
+    data class Leaderboard(val lang: Language, val back: Screen) : Screen
+    data class Stats(val lang: Language, val back: Screen) : Screen
 }
 
 @Composable
-private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
+private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech, ranking: Ranking, history: History) {
     val context = LocalContext.current.applicationContext
     var folder by remember { mutableStateOf(prefs.wordFolder) }
     var feedbackOptions by remember { mutableStateOf(prefs.feedback()) }
@@ -79,6 +86,25 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
     val languages = library?.languages
     var screen by remember { mutableStateOf<Screen>(Screen.Languages) }
     val colorOf = { lang: Language -> Pastels[(languages?.indexOf(lang) ?: 0).coerceAtLeast(0) % Pastels.size] }
+    val scope = rememberCoroutineScope()
+    var profile by remember { mutableStateOf(prefs.profile) }
+    // The profile sheet is open for this language's colours; it opens by itself once per launch when there is no profile.
+    var profileFor by remember { mutableStateOf<Language?>(null) }
+    var askedProfile by remember { mutableStateOf(false) }
+    val askProfile = { lang: Language ->
+        if (profile == null && !askedProfile) {
+            askedProfile = true
+            profileFor = lang
+        }
+    }
+
+    /** Puts the best ranked race of [lang] on its leaderboard, when it beats the entry there. Returns the rank, null when unknown. */
+    suspend fun sync(lang: String): Int? {
+        val player = profile ?: return null
+        val best = withContext(Dispatchers.IO) { history.bestRanked(lang, prefs.rankedSince) } ?: return null
+        prefs.boards += lang
+        return ranking.submit(best, player)?.also { prefs.saveLastRank(lang, it) }
+    }
 
     BackHandler(enabled = screen != Screen.Languages) {
         screen = when (val s = screen) {
@@ -91,6 +117,8 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
             is Screen.Results -> Screen.Start(s.lang)
             is Screen.Mistakes -> Screen.Modes(s.lang)
             is Screen.TestingMistakes -> Screen.Mistakes(s.lang)
+            is Screen.Leaderboard -> s.back
+            is Screen.Stats -> s.back
         }
     }
 
@@ -134,6 +162,9 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                     onCheck = { screen = Screen.Checking(s.lang) },
                     onRace = { screen = Screen.Start(s.lang) },
                     onCorrect = { screen = Screen.Mistakes(s.lang) },
+                    onLeaderboard = if (ranking.enabled) ({ screen = Screen.Leaderboard(s.lang, s) }) else null,
+                    profile = profile,
+                    onProfile = { profileFor = s.lang },
                 )
             }
             is Screen.Learning -> LearnScreen(
@@ -162,9 +193,25 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                 )
             }
             is Screen.Start -> {
-                val options = remember(s.lang) { prefs.options(s.lang.folder) }
-                val extra = remember(s.lang) { s.lang.poorlyLearned(prefs.mistakes(s.lang.folder)).size }
-                StartScreen(s.lang, colorOf(s.lang), options, prefs.best(bestKey(s.lang, options)), extra) {
+                var options by remember(s.lang) { mutableStateOf(prefs.options(s.lang.folder)) }
+                val extra = remember(s.lang) { s.lang.poorlyLearned(prefs.mistakes(s.lang.folder)) }
+                // Cards are dealt least-shown first, so a race has as many distinct words as it deals, up to the pool's size.
+                val words = remember(s.lang, options) {
+                    val deals = options.pairs * options.rounds + extra.size
+                    minOf((s.lang.cards(options) + extra).distinctBy { it.id }.size, deals)
+                }
+                StartScreen(
+                    s.lang,
+                    colorOf(s.lang),
+                    options,
+                    prefs.best(bestKey(s.lang, options)),
+                    extra.size,
+                    words,
+                    onRanked = if (ranking.enabled) { ranked ->
+                        options = options.copy(ranked = ranked)
+                        prefs.saveOptions(s.lang.folder, options)
+                    } else null,
+                ) {
                     screen = Screen.Racing(s.lang, options)
                 }
             }
@@ -185,7 +232,16 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                 val previous = prefs.best(key)
                 if (previous == null || totalMs < previous) prefs.saveBest(key, totalMs)
                 val newBest = previous != null && totalMs < previous
-                feedback.play(if (newBest) Cue.Record else Cue.Finish, feedbackOptions)
+                val stats = raceStats(
+                    s.lang, s.options, race, totalMs, roundsMs, retryMs,
+                    date = System.currentTimeMillis(),
+                    app = BuildConfig.VERSION_NAME,
+                    ranked = s.options.ranked && ranking.enabled,
+                )
+                val bestScore = if (stats.ranked) history.bestRanked(s.lang.folder, prefs.rankedSince) else null
+                history.add(stats)
+                val personalBest = stats.ranked && stats.eligible && bestScore != null && stats.score > bestScore.score
+                feedback.play(if (newBest || personalBest) Cue.Record else Cue.Finish, feedbackOptions)
                 screen = Screen.Results(
                     s.lang,
                     s.options,
@@ -196,14 +252,53 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                         retryMs = retryMs,
                         bestMs = minOf(previous ?: totalMs, totalMs),
                         newBest = newBest,
+                        stats = stats,
+                        personalBest = personalBest,
                     ),
                 )
             }
-            is Screen.Results -> ResultsScreen(
+            is Screen.Results -> {
+                val stats = s.result.stats
+                var ranked by remember(s) { mutableStateOf(Ranked(noProfile = profile == null)) }
+                LaunchedEffect(s, profile) {
+                    if (!stats.ranked || !stats.eligible) return@LaunchedEffect
+                    if (profile == null) {
+                        ranked = Ranked(noProfile = true)
+                        askProfile(s.lang)
+                        return@LaunchedEffect
+                    }
+                    ranked = Ranked(uploading = true)
+                    ranked = Ranked(rank = sync(s.lang.folder))
+                }
+                ResultsScreen(
+                    color = colorOf(s.lang),
+                    result = s.result,
+                    ranking = ranked.takeIf { stats.ranked },
+                    onLeaderboard = { screen = Screen.Leaderboard(s.lang, s) },
+                    onAgain = { screen = Screen.Racing(s.lang, s.options) },
+                    onMenu = { screen = Screen.Languages },
+                )
+            }
+            is Screen.Leaderboard -> {
+                LaunchedEffect(s) { askProfile(s.lang) }
+                LeaderboardScreen(
+                    lang = s.lang,
+                    color = colorOf(s.lang),
+                    profile = profile,
+                    lastRank = prefs.lastRank(s.lang.folder),
+                    load = {
+                        sync(s.lang.folder)
+                        ranking.board(s.lang.folder).also { board ->
+                            if (!board.offline && board.myRank != null) prefs.saveLastRank(s.lang.folder, board.myRank)
+                        }
+                    },
+                    onProfile = { profileFor = s.lang },
+                )
+            }
+            is Screen.Stats -> StatsScreen(
+                races = remember(s) { history.all() },
+                languages = languages.orEmpty(),
                 color = colorOf(s.lang),
-                result = s.result,
-                onAgain = { screen = Screen.Racing(s.lang, s.options) },
-                onMenu = { screen = Screen.Languages },
             )
             is Screen.Mistakes -> MistakesScreen(
                 lang = s.lang,
@@ -241,6 +336,37 @@ private fun LexiconApp(prefs: Prefs, feedback: Feedback, speech: Speech) {
                     },
                 )
             }
+        }
+        profileFor?.let { lang ->
+            ProfileSheet(
+                profile = profile,
+                color = colorOf(lang),
+                onSave = { new ->
+                    val renamed = profile != null && profile != new
+                    prefs.profile = new
+                    profile = new
+                    profileFor = null
+                    if (renamed) scope.launch { ranking.rename(new, prefs.boards) }
+                },
+                onStats = {
+                    profileFor = null
+                    screen = Screen.Stats(lang, screen)
+                },
+                onDelete = {
+                    val deleted = !ranking.enabled || ranking.delete(prefs.boards)
+                    if (deleted) {
+                        prefs.boards.forEach { prefs.saveLastRank(it, null) }
+                        prefs.boards = emptySet()
+                        prefs.profile = null
+                        // Races played so far belonged to the deleted profile: a new one starts afresh.
+                        prefs.rankedSince = System.currentTimeMillis()
+                        profile = null
+                        profileFor = null
+                    }
+                    deleted
+                },
+                onDismiss = { profileFor = null },
+            )
         }
     }
 }

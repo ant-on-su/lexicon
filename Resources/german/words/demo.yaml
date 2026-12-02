@@ -1,0 +1,96 @@
+meta:
+  id: de-demo
+  title: Demo
+  language: de
+  translation_language: nl
+
+entries:
+  - id: alter
+    term: das Alter
+    translation:
+      - de leeftijd
+    examples:
+      - text: Name, Alter und Adresse, bitte.
+        translation: Naam, leeftijd en adres, alsjeblieft.
+        source: generated
+
+  - id: eltern
+    term: die Eltern
+    translation:
+      - de ouders
+    examples:
+      - text: Meine Eltern arbeiten in Amsterdam.
+        translation: Mijn ouders werken in Amsterdam.
+        source: generated
+
+  - id: immer
+    term: immer
+    translation:
+      - altijd
+    examples:
+      - text: Am Freitag essen wir immer Pizza.
+        translation: Op vrijdag eten we altijd pizza.
+        source: generated
+
+  - id: mittwoch
+    term: der Mittwoch
+    translation:
+      - de woensdag
+    examples:
+      - text: Am Mittwoch habe ich nachmittags frei.
+        translation: Op woensdagmiddag ben ik vrij.
+        source: generated
+
+  - id: achtung
+    term: Achtung!
+    translation:
+      - Pas op!
+    examples:
+      - text: Achtung, da kommt ein Auto!
+        translation: Pas op, daar komt een auto!
+        source: generated
+
+  - id: passieren
+    term: passieren
+    translation:
+      - gebeuren
+    examples:
+      - text: Hier passiert immer etwas.
+        translation: Hier gebeurt altijd iets.
+        source: generated
+
+  - id: daneben
+    term: daneben
+    translation:
+      - ernaast
+    examples:
+      - text: Da ist der Tisch und daneben steht ein Stuhl.
+        translation: Daar is de tafel en ernaast staat een stoel.
+        source: generated
+
+  - id: kuehlschrank
+    term: der Kühlschrank
+    translation:
+      - de koelkast
+    examples:
+      - text: Die Milch steht im Kühlschrank.
+        translation: De melk staat in de koelkast.
+        source: generated
+
+  - id: verpassen
+    term: verpassen
+    translation:
+      - missen
+    examples:
+      - text: Schnell, sonst verpassen wir den Zug!
+        translation: Snel, anders missen we de trein!
+        source: generated
+
+  - id: butter
+    term: die Butter
+    translation:
+      - de boter
+    examples:
+      - text: Ich esse mein Brötchen mit Butter.
+        translation: Ik eet mijn broodje met boter.
+        source: generated
