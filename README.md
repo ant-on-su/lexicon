@@ -58,7 +58,7 @@ Each entry has a stable `id`, the `term` in the language you are learning, and a
 ## How to add word lists
 
 Just put all the words yaml files in some folder on your phone, adhering to the folders structure mentioned above (`/lang/words/yaml`). Set this folder as the "Word folder" in the app main settings. The app will read this folder with all the changes and additions on restart.<br>
-You can download the latest ready word yamls from the [Resources](Resources) folder in this repo. Otherwise you can set up a GDrive folder, synchronised with a local folder on your phone.
+You can download the latest ready word yamls from the [Resources](Resources_internal) folder in this repo. Otherwise you can set up a GDrive folder, synchronised with a local folder on your phone.
 
 ## Leaderboard and your data
 

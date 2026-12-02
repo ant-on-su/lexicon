@@ -1,0 +1,97 @@
+meta:
+  id: fr-demo
+  title: Demo
+  language: fr
+  translation_language: nl
+
+entries:
+  - id: manger
+    term: manger
+    translation:
+      - eten
+    examples:
+      - text: On va manger à quelle heure ?
+        translation: Hoe laat gaan we eten?
+        source: book
+
+  - id: acheter
+    term: acheter
+    translation:
+      - kopen
+    examples:
+      - text: Tu veux acheter du fromage ?
+        translation: Wil je kaas kopen?
+        source: book
+
+  - id: sucre
+    term: le sucre
+    translation:
+      - de suiker
+    examples:
+      - text: Il y a beaucoup de sucre dans les bonbons !
+        translation: Er zit veel suiker in snoepjes!
+        source: book
+
+  - id: lait
+    term: le lait
+    translation:
+      - de melk
+    examples:
+      - text: Ma sœur n’aime pas le lait.
+        translation: Mijn zus houdt niet van melk.
+        source: book
+
+  - id: recette
+    term: la recette
+    translation:
+      - het recept
+    examples:
+      - text: J’ai la recette pour faire une tarte aux légumes.
+        translation: Ik heb het recept om een groentetaart te maken.
+        source: book
+
+  - id: ennuyeux
+    term: ennuyeux
+    translation:
+      - vervelend, saai
+    examples:
+      - text: Il n’y a pas beaucoup d’activités, c’est ennuyeux.
+        translation: Er zijn niet veel activiteiten, het is saai.
+        source: book
+
+  - id: pourquoi-pas
+    term: pourquoi pas
+    translation:
+      - waarom niet
+    examples:
+      - text: On part ? Pourquoi pas !
+        translation: Gaan we? Waarom niet!
+        source: book
+
+  - id: espagnol
+    term: l’espagnol
+    forms: { gender: m }
+    translation:
+      - Spaans
+    examples:
+      - text: Je vais choisir l’espagnol.
+        translation: Ik ga Spaans kiezen.
+        source: book
+
+  - id: salle-de-classe
+    term: la salle (de classe)
+    translation:
+      - het lokaal
+    examples:
+      - text: J’ai cours de français dans la salle 8.
+        translation: Ik heb Franse les in lokaal 8.
+        source: book
+
+  - id: vente
+    term: la vente
+    translation:
+      - de verkoop
+    examples:
+      - text: La vente des billets se fait par Internet.
+        translation: De kaartverkoop gaat via internet.
+        source: book
