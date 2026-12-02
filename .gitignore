@@ -26,3 +26,5 @@ keystore.properties
 .claude/settings.local.json
 /prompts
 /Resources
+# Firebase project config for the leaderboard
+/app/google-services.json

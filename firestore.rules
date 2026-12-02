@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Lexicon leaderboards: boards/{language}/entries/{uid}, one entry per player and language (their best ranked race).
+// Publish in the Firebase console: Firestore Database → Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /boards/{language}/entries/{uid} {
+      allow read: if request.auth != null;
+      allow create: if isOwner(uid) && isValid(request.resource.data, language);
+      // A score can only go up; an equal score lets a new nickname or avatar through.
+      allow update: if isOwner(uid) && isValid(request.resource.data, language)
+        && request.resource.data.score >= resource.data.score;
+      allow delete: if isOwner(uid);
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function fields() {
+      return ['name', 'avatar', 'date', 'language', 'units', 'reverse', 'pairs', 'rounds', 'totalMs', 'roundsMs',
+              'retryMs', 'cards', 'matches', 'words', 'level', 'mistakes', 'accuracy', 'msPerCard', 'score', 'formula', 'app'];
+    }
+
+    function intIn(value, low, high) {
+      return value is int && value >= low && value <= high;
+    }
+
+    function isValid(d, language) {
+      return d.keys().hasOnly(fields()) && d.keys().hasAll(fields())
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 16
+        && d.avatar is string && d.avatar.size() >= 1 && d.avatar.size() <= 16
+        && d.language == language
+        && intIn(d.date, 1767225600000, request.time.toMillis() + 86400000)
+        && d.units is list && d.units.size() >= 1 && d.units.size() <= 200
+        && d.reverse is bool
+        && intIn(d.pairs, 5, 10)
+        && intIn(d.rounds, 3, 10)
+        && intIn(d.totalMs, 5000, 3600000)
+        && d.roundsMs is list && d.roundsMs.size() >= 1 && d.roundsMs.size() <= 200
+        && intIn(d.retryMs, 0, 3600000)
+        && intIn(d.cards, 18, 2000)
+        && intIn(d.matches, d.cards, 4000)
+        && intIn(d.words, 18, d.cards)
+        && d.level is number && d.level >= 1 && d.level <= 1000
+        && intIn(d.mistakes, 0, 10000)
+        && intIn(d.accuracy, 0, 100)
+        && intIn(d.msPerCard, 100, 600000)
+        && intIn(d.score, 0, 10000)
+        && intIn(d.formula, 1, 100)
+        && d.app is string && d.app.size() <= 32;
+    }
+  }
+}
